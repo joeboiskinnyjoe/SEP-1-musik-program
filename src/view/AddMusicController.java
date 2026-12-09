@@ -8,7 +8,7 @@ import javax.swing.text.TableView;
 import javax.swing.text.html.ImageView;
 import java.awt.*;
 
-public class AddMusicController extends Controller<AddMusicViewModel>
+public class AddMusicController extends Controller<viewModel.AddMusicViewModel>
 {
   @FXML private TextField titleField;
   @FXML private TextField artistField;
