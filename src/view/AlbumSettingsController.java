@@ -7,7 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
-import model.Album;
+import model.MusicList;
 
 import java.io.File;
 import java.util.List;
@@ -19,10 +19,10 @@ public class AlbumSettingsController extends Controller
   @FXML private ImageView coverImageView;
   @FXML private Label coverPlaceholderLabel;
 
-  private Album album;          // null = der oprettes et nyt album
+  private MusicList album;          // null = der oprettes et nyt album
   private File chosenCover;
 
-  public void setAlbum(Album album)
+  public void setAlbum(MusicList album)
   {
     this.album = album;
     reset();

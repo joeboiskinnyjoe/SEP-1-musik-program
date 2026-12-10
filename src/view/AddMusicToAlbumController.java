@@ -3,7 +3,7 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import model.Album;
+import model.MusicList;
 import model.Music;
 
 import java.util.ArrayList;
@@ -14,10 +14,10 @@ public class AddMusicToAlbumController extends Controller
   @FXML private TextField searchField;
   @FXML private VBox musicListContainer;
 
-  private Album album;
+  private MusicList album;
   private final List<Music> selectedMusic = new ArrayList<>();
 
-  public void setAlbum(Album album)
+  public void setAlbum(MusicList album)
   {
     this.album = album;
     reset();
