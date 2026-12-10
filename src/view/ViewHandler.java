@@ -1,6 +1,6 @@
 package view;
 
-import viewmodel.ViewModels;
+import viewModel.ViewModels;
 import javafx.stage.Stage;
 
 public class ViewHandler
