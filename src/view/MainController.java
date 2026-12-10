@@ -7,7 +7,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
-public class MainController extends Controller<MainViewModel>
+public class MainController extends Controller<viewModel.MainViewModel>
 {
   @FXML private TextField searchField;
   @FXML private VBox albumListContainer;

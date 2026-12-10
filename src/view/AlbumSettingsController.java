@@ -1,6 +1,6 @@
 package view;
 
-import viewmodel.AlbumSettingsViewModel;
+import viewModel.AlbumSettingsViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -8,7 +8,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 
-public class AlbumSettingsController extends Controller<AlbumSettingsViewModel>
+public class AlbumSettingsController extends Controller<viewModel.AlbumSettingsViewModel>
 {
   @FXML private TextField albumNameField;
   @FXML private TextArea albumDescriptionArea;

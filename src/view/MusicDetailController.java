@@ -1,7 +1,7 @@
 package view;
 
 import model.Song;
-import viewmodel.MusicDetailViewModel;
+import viewModel.MusicDetailViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -11,7 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 
-public class MusicDetailController extends Controller<MusicDetailViewModel>
+public class MusicDetailController extends Controller<viewModel.MusicDetailViewModel>
 {
   @FXML private Button settingsButton;
 
