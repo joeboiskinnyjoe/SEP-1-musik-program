@@ -1,6 +1,5 @@
-package modelmanager;
+package modelManager;
 
-import model.MusicList;
 import model.MusicList;
 import persistence.MusicHandlerPersistence;
 

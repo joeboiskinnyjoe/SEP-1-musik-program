@@ -1,4 +1,4 @@
-package modelmanager;
+package modelManager;
 
 public interface MusicModelManager
 {
