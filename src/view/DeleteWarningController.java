@@ -1,11 +1,31 @@
 package view;
 
-import viewmodel.DeleteWarningViewModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 
-public class DeleteWarningController extends Controller<DeleteWarningViewModel>
+public class DeleteWarningController extends Controller
 {
-  @FXML private Button cancelButton;
-  @FXML private Button deleteButton;
+  private boolean confirmed;
+
+  @Override public void reset()
+  {
+    confirmed = false;
+  }
+
+  // Spørges af ViewHandler, når vinduet er lukket
+  public boolean isConfirmed()
+  {
+    return confirmed;
+  }
+
+  @FXML private void onDeleteClicked()
+  {
+    confirmed = true;
+    viewHandler.close(root);
+  }
+
+  @FXML private void onCancelClicked()
+  {
+    confirmed = false;
+    viewHandler.close(root);
+  }
 }

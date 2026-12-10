@@ -1,13 +1,31 @@
 package view;
 
-import viewmodel.RemoveMusicWarningViewModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 
-public class RemoveMusicWarningController extends Controller<RemoveMusicWarningViewModel>
+// Advarsel om at musik fjernes fra et album (musikken findes stadig i programmet)
+public class RemoveMusicWarningController extends Controller
 {
-  @FXML private VBox musicListContainer;
-  @FXML private Button addButton;
-  @FXML private Button removeButton;
+  private boolean confirmed;
+
+  @Override public void reset()
+  {
+    confirmed = false;
+  }
+
+  public boolean isConfirmed()
+  {
+    return confirmed;
+  }
+
+  @FXML private void onRemoveClicked()
+  {
+    confirmed = true;
+    viewHandler.close(root);
+  }
+
+  @FXML private void onCancelClicked()
+  {
+    confirmed = false;
+    viewHandler.close(root);
+  }
 }
