@@ -1,7 +1,7 @@
 import javafx.application.Application;
 import javafx.stage.Stage;
-import modelManager.MusicModelManager;
-import modelManager.MusicModelManagerImplementation;
+import modelmanager.MusicModelManager;
+import modelmanager.MusicModelManagerImplementation;
 import view.ViewHandler;
 
 public class MyApplication extends Application
