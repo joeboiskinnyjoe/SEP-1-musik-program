@@ -3,7 +3,7 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import model.Album;
+import model.MusicList;
 
 public class AlbumCardController
 {
@@ -14,15 +14,15 @@ public class AlbumCardController
   @FXML private Label releaseDateLabel;
   @FXML private Label totalLengthLabel;
 
-  private Album album;
+  private MusicList album;
 
-  public void setAlbum(Album album)
+  public void setAlbum(MusicList album)
   {
     this.album = album;
     // TODO: fyld labels og cover ud fra albummet
   }
 
-  public Album getAlbum()
+  public MusicList getAlbum()
   {
     return album;
   }

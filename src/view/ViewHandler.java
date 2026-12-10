@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import model.Album;
+import model.MusicList;
 import model.Music;
 import modelManager.MusicModelManager;
 
@@ -14,6 +14,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
 
+// Bemærk: et "album" i GUI'en er et MusicList-objekt i modellen.
 public class ViewHandler
 {
   private final MusicModelManager model;
@@ -64,14 +65,14 @@ public class ViewHandler
     showPopup(controller.getRoot());
   }
 
-  public void openAlbumDetail(Album album)
+  public void openAlbumDetail(MusicList album)
   {
     AlbumDetailController controller = loadController("AlbumDetailView.fxml");
     controller.setAlbum(album);
     showPopup(controller.getRoot());
   }
 
-  public void openAlbumSettings(Album album)   // album == null: opret nyt album
+  public void openAlbumSettings(MusicList album)   // album == null: opret nyt album
   {
     AlbumSettingsController controller = loadController("AlbumSettingsView.fxml");
     controller.setAlbum(album);
@@ -84,7 +85,7 @@ public class ViewHandler
     showPopup(controller.getRoot());
   }
 
-  public void openAddMusicToAlbum(Album album)
+  public void openAddMusicToAlbum(MusicList album)
   {
     AddMusicToAlbumController controller = loadController("AddMusicToAlbumView.fxml");
     controller.setAlbum(album);
@@ -92,7 +93,7 @@ public class ViewHandler
   }
 
   // Markér musik, der skal fjernes fra ét album (kun albummets musik vises)
-  public void openRemoveMusicFromAlbum(Album album, List<Music> albumMusic)
+  public void openRemoveMusicFromAlbum(MusicList album, List<Music> albumMusic)
   {
     RemoveMusicController controller = loadController("RemoveMusicView.fxml");
     controller.setup(albumMusic, album);
@@ -150,7 +151,7 @@ public class ViewHandler
     }
   }
 
-  public Region createAlbumCard(Album album)
+  public Region createAlbumCard(MusicList album)
   {
     try
     {

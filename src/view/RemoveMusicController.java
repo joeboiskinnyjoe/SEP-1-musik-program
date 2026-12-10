@@ -3,7 +3,7 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import model.Album;
+import model.MusicList;
 import model.Music;
 
 import java.util.ArrayList;
@@ -18,10 +18,10 @@ public class RemoveMusicController extends Controller
   @FXML private VBox musicListContainer;
 
   private List<Music> musicList = new ArrayList<>();
-  private Album album;       // null = slet fra hele programmet
+  private MusicList album;       // null = slet fra hele programmet
   private final List<Music> selectedMusic = new ArrayList<>();
 
-  public void setup(List<Music> musicList, Album album)
+  public void setup(List<Music> musicList, MusicList album)
   {
     this.musicList = musicList;
     this.album = album;

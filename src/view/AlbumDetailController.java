@@ -5,7 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import model.Album;
+import model.MusicList;
 
 public class AlbumDetailController extends Controller
 {
@@ -18,9 +18,9 @@ public class AlbumDetailController extends Controller
   @FXML private Label coverPlaceholderLabel;
   @FXML private VBox musicListContainer;
 
-  private Album album;
+  private MusicList album;
 
-  public void setAlbum(Album album)
+  public void setAlbum(MusicList album)
   {
     this.album = album;
     reset();
