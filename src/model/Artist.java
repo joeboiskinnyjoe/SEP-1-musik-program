@@ -16,7 +16,7 @@ public class Artist extends Person
     this.stageName = stageName;
   }
 
-  public String getStageNameName()
+  public String getStageName()
   {
     return stageName;
   }

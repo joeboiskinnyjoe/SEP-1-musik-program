@@ -1,6 +1,6 @@
 package view;
 
-import viewmodel.AlbumCollectionListViewModel;
+import viewModel.AlbumCollectionListViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;

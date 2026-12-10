@@ -1,7 +1,7 @@
 package view;
 
 import model.Song;
-import viewmModel.AddMusicViewModel;
+import viewModel.AddMusicViewModel;
 
 import javax.swing.table.TableColumn;
 import javax.swing.text.TableView;
