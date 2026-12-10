@@ -1,22 +1,45 @@
 package view;
 
-import viewModel.AlbumDetailViewModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import model.Album;
 
-public class AlbumDetailController extends Controller<viewModel.AlbumDetailViewModel>
+public class AlbumDetailController extends Controller
 {
-  @FXML private Button settingsButton;
   @FXML private Label titleLabel;
   @FXML private Label artistLabel;
   @FXML private Label releaseDateLabel;
+  @FXML private Label totalLengthLabel;
+  @FXML private TextArea descriptionArea;
   @FXML private ImageView coverImageView;
   @FXML private Label coverPlaceholderLabel;
-  @FXML private TextArea descriptionArea;
-  @FXML private Label totalLengthLabel;
   @FXML private VBox musicListContainer;
+
+  private Album album;
+
+  public void setAlbum(Album album)
+  {
+    this.album = album;
+    reset();
+  }
+
+  @Override public void reset()
+  {
+    musicListContainer.getChildren().clear();
+    if (album == null)
+    {
+      return;
+    }
+    // TODO: fyld labels, beskrivelse og cover ud fra albummet
+    // TODO: lav et kort pr. musik: viewHandler.createMusicCard(music)
+  }
+
+  @FXML private void onSettingsClicked()
+  {
+    viewHandler.openAlbumSettings(album);
+    reset();
+  }
 }

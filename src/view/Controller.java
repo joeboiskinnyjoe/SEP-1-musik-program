@@ -1,10 +1,29 @@
 package view;
 
-import view.ViewHandler;
+import javafx.scene.layout.Region;
+import modelManager.MusicModelManager;
 
-// Fælles basis for alle controllere
-public abstract class Controller<VM>
+// Fælles basis for alle controllere (ikke kortene).
+public abstract class Controller
 {
   protected ViewHandler viewHandler;
-  protected VM viewModel;
+  protected MusicModelManager model;
+  protected Region root;
+
+  // Kaldes af ViewHandler lige efter FXML'en er indlæst
+  public void init(ViewHandler viewHandler, MusicModelManager model, Region root)
+  {
+    this.viewHandler = viewHandler;
+    this.model = model;
+    this.root = root;
+    reset();
+  }
+
+  public Region getRoot()
+  {
+    return root;
+  }
+
+  // Nulstil og opdater visningen ud fra modellen
+  public abstract void reset();
 }

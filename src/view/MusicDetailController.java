@@ -1,20 +1,16 @@
 package view;
 
-import model.Song;
-import viewModel.MusicDetailViewModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import model.Music;
+import model.Song;
 
-public class MusicDetailController extends Controller<viewModel.MusicDetailViewModel>
+public class MusicDetailController extends Controller
 {
-  @FXML private Button settingsButton;
-
   @FXML private Label titleLabel;
   @FXML private TextField titleField;
   @FXML private Label artistLabel;
@@ -25,23 +21,78 @@ public class MusicDetailController extends Controller<viewModel.MusicDetailViewM
   @FXML private TextField typeField;
   @FXML private Label releaseDateLabel;
   @FXML private TextField releaseDateField;
-
-  @FXML private ImageView coverImageView;
-  @FXML private Label coverPlaceholderLabel;
-
-  @FXML private TableView<Song> songTable;
-  @FXML private TableColumn<Song, String> songTitleColumn;
-  @FXML private TableColumn<Song, String> songLengthColumn;
-  @FXML private TableColumn<Song, String> songArtistColumn;
-
   @FXML private Label genreLabel;
   @FXML private TextField genreField;
   @FXML private Label locationLabel;
   @FXML private TextField locationField;
   @FXML private Label specificsLabel;
   @FXML private TextField specificsField;
-
+  @FXML private ImageView coverImageView;
+  @FXML private Label coverPlaceholderLabel;
+  @FXML private TableView<Song> songTable;
   @FXML private HBox editButtonBar;
-  @FXML private Button confirmButton;
-  @FXML private Button cancelButton;
+
+  private Music music;
+
+  public void setMusic(Music music)
+  {
+    this.music = music;
+    reset();
+  }
+
+  @Override public void reset()
+  {
+    setEditMode(false);
+    if (music == null)
+    {
+      return;
+    }
+    titleLabel.setText(music.getTitle());
+    typeLabel.setText(music.getType());
+    // TODO: artist, længde, udgivelsesdato, genre, sted, specifics, cover og sangtabel
+  }
+
+  // Skifter mellem visning (labels) og redigering (tekstfelter)
+  private void setEditMode(boolean edit)
+  {
+    switchPair(titleLabel, titleField, edit);
+    switchPair(artistLabel, artistField, edit);
+    switchPair(totalLengthLabel, totalLengthField, edit);
+    switchPair(typeLabel, typeField, edit);
+    switchPair(releaseDateLabel, releaseDateField, edit);
+    switchPair(genreLabel, genreField, edit);
+    switchPair(locationLabel, locationField, edit);
+    switchPair(specificsLabel, specificsField, edit);
+    editButtonBar.setVisible(edit);
+    editButtonBar.setManaged(edit);
+  }
+
+  private void switchPair(Label label, TextField field, boolean edit)
+  {
+    if (edit)
+    {
+      field.setText(label.getText());   // start med den nuværende tekst
+    }
+    label.setVisible(!edit);
+    label.setManaged(!edit);
+    field.setVisible(edit);
+    field.setManaged(edit);
+  }
+
+  @FXML private void onSettingsClicked()
+  {
+    setEditMode(true);
+  }
+
+  @FXML private void onConfirmClicked()
+  {
+    // TODO: valider felterne, bed modellen om at opdatere musikken
+    // Ved fejl: vis en Alert og bliv i redigeringstilstand
+    reset();
+  }
+
+  @FXML private void onCancelClicked()
+  {
+    setEditMode(false);
+  }
 }
