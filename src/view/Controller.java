@@ -1,7 +1,7 @@
 package view;
 
 import javafx.scene.layout.Region;
-import modelManager.MusicModelManager;
+import modelmanager.MusicModelManager;
 
 // Fælles basis for alle controllere (ikke kortene).
 public abstract class Controller

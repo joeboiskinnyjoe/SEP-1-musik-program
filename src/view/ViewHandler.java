@@ -7,7 +7,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.MusicList;
 import model.Music;
-import modelManager.MusicModelManager;
+import modelmanager.MusicModelManager;
 
 import java.io.IOException;
 import java.util.ArrayDeque;
