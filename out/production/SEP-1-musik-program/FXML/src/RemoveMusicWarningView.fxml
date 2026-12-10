@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="200.0" prefWidth="380.0" userData="Remove Music?" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <VBox alignment="CENTER" spacing="15.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 24;" text="Remove Music?" />
+                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-size: 15;" text="Are you sure you want to remove the selected music?" textAlignment="CENTER" wrapText="true" />
+            </children>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="cancelButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #c0c0c0; -fx-font-size: 16; -fx-cursor: hand;" text="Cancel" HBox.hgrow="ALWAYS" />
+                <Button fx:id="removeButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-size: 16; -fx-cursor: hand;" text="Remove" HBox.hgrow="ALWAYS" />
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>
