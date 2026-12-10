@@ -1,11 +1,11 @@
 package view;
 
-import viewmodel.AlbumCardViewModel;
+import viewModel.AlbumCardViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 
-public class AlbumCardController extends Controller<AlbumCardViewModel>
+public class AlbumCardController extends Controller<viewModel.AlbumCardViewModel>
 {
   @FXML private ImageView coverImageView;
   @FXML private Label coverPlaceholderLabel;

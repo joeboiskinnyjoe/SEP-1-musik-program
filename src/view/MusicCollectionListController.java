@@ -1,11 +1,11 @@
 package view;
 
-import viewmodel.MusicCollectionListViewModel;
+import viewModel.MusicCollectionListViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 
-public class MusicCollectionListController extends Controller<MusicCollectionListViewModel>
+public class MusicCollectionListController extends Controller<viewModel.MusicCollectionListViewModel>
 {
   @FXML private VBox musicListContainer;
   @FXML private Button addButton;
