@@ -67,24 +67,98 @@ public class AddMusicController extends Controller
 
   @FXML private void onAddSongClicked()
   {
-    // TODO: valider feltet (mm:ss), opret en Song og læg den i songTable
+    try
+    {
+      String title = newSongTitleField.getText().trim();
+      String length = newSongLengthField.getText().trim();
+      String artist = newSongArtistField.getText().trim();
+
+
+      if (title.isEmpty() || length.isEmpty() || artist.isEmpty())
+      {
+        throw new IllegalArgumentException(
+            "All fields must be filled out");
+      }
+
+      if (!length.matches("\\d{2}:\\d{2}:\\d{2}"))
+      {
+        throw new IllegalArgumentException(
+            "Length must be in hh:mm:ss format");
+      }
+
+      String[] parts = length.split(":");
+
+      int hours = Integer.parseInt(parts[0]);
+      int minutes = Integer.parseInt(parts[1]);
+      int seconds = Integer.parseInt(parts[2]);
+
+      if (minutes > 59 || seconds > 59)
+      {
+        throw new IllegalArgumentException("Invalid song length");
+      }
+
+
+      model.Time songLength = new model.Time(seconds, minutes, hours);
+
+      model.Artist songArtist = new model.Artist(artist, 0, artist);
+
+      model.Date creationDate = new model.Date(11, 12, 2026);
+
+      model.Genre genre = new model.Genre("any genre");
+
+      Song song = new Song(title, songLength, songArtist, creationDate, genre);
+
+      songTable.getItems().add(song);
+
+      newSongTitleField.clear();
+      newSongLengthField.clear();
+      newSongArtistField.clear();
+    }
+    catch (IllegalArgumentException e)
+    {
+      new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+    }
   }
 
   @FXML private void onRemoveSongClicked()
   {
-    // TODO: fjern den valgte række: songTable.getSelectionModel().getSelectedItem()
+    Song selectedSong = songTable.getSelectionModel().getSelectedItem();
+
+    if (selectedSong != null)
+    {
+      songTable.getItems().remove(selectedSong);
+    }
+    else
+    {
+      new Alert(Alert.AlertType.WARNING,
+          "Please select a song to remove").showAndWait();
+    }
   }
 
   @FXML private void onSaveClicked()
   {
     try
     {
-      // TODO: læs felterne, bed modellen om at oprette musikken
+      String title = titleField.getText().trim();
+
+      if (title.isEmpty())
+      {
+        throw new IllegalArgumentException("Title cannot be empty");
+      }
+
+      model.Music music = new model.Music(title);
+
+      for (Song song : songTable.getItems())
+      {
+        music.addSong(song);
+      }
+
       viewHandler.close(root);
     }
     catch (IllegalArgumentException e)
     {
-      new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+      new Alert(Alert.AlertType.ERROR, e.getMessage())
+          .showAndWait();
     }
   }
 
