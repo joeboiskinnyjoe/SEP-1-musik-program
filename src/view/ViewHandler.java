@@ -96,7 +96,7 @@ public class ViewHandler
   public void openRemoveMusicFromAlbum(MusicList album, List<Music> albumMusic)
   {
     RemoveMusicController controller = loadController("RemoveMusicView.fxml");
-    controller.setup(albumMusic, album);
+    controller.setup(albumMusic, album, true);
     showPopup(controller.getRoot());
   }
 
@@ -104,7 +104,7 @@ public class ViewHandler
   public void openDeleteMusic(List<Music> allMusic)
   {
     RemoveMusicController controller = loadController("RemoveMusicView.fxml");
-    controller.setup(allMusic, null);
+    controller.setup(allMusic, null, false);
     showPopup(controller.getRoot());
   }
 
