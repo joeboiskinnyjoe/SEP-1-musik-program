@@ -9,4 +9,9 @@ public interface MusicModelManager
 {
   void removeMusicFromAlbum(MusicList album, List<Music> musicToRemove);
   void removeMusic(List<Music> musicToRemove);   // slet fra hele programmet
+  MusicList[] getAllAlbums();
+  Music[] searchMusic(String text);
+  List<Music> getAllMusic();
+  void removeAlbum(MusicList album);
+
 }
