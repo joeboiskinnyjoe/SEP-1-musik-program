@@ -1,12 +1,11 @@
 package model;
 
-public class Artist extends Person
+public class Artist
 {
   private String stageName;
 
   public Artist(String name, int age, String stageName)
   {
-    super(name, age);
 
     if (stageName == null || stageName.isBlank())
     {

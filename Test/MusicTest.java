@@ -25,7 +25,7 @@ class MusicTest
   {
     Music music = new Music("Min musiksamling");
 
-    assertThrows(IllegalStateException.class, () -> music.getSong());
+    assertThrows(IllegalStateException.class, () -> music.getSong(3));
   }
 }
 
