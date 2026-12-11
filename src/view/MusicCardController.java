@@ -20,7 +20,7 @@ public class MusicCardController
     titleLabel.setText(music.getTitle());
     artistLabel.setText(String.valueOf(music.getArtist()));
     typeLabel.setText(music.getType());
-    releaseDateLabel.setText(String.valueOf(music.getReleaseDate()));
+    releaseDateLabel.setText(String.valueOf(music.getMusicReleaseDate());
   }
 
   public Music getMusic()
