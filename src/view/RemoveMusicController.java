@@ -1,10 +1,11 @@
 package view;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import model.MusicList;
 import model.Music;
+import model.MusicList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,13 +19,19 @@ public class RemoveMusicController extends Controller
   @FXML private VBox musicListContainer;
 
   private List<Music> musicList = new ArrayList<>();
-  private MusicList album;       // null = slet fra hele programmet
+  private MusicList album;               // bruges kun, når removeFromAlbumOnly er true
+  private boolean removeFromAlbumOnly;   // true = fjern fra album, false = slet fra programmet
   private final List<Music> selectedMusic = new ArrayList<>();
 
-  public void setup(List<Music> musicList, MusicList album)
+  public void setup(List<Music> musicList, MusicList album, boolean removeFromAlbumOnly)
   {
+    if (removeFromAlbumOnly && album == null)
+    {
+      throw new IllegalArgumentException("Der skal angives et album, når musik fjernes fra et album");
+    }
     this.musicList = musicList;
     this.album = album;
+    this.removeFromAlbumOnly = removeFromAlbumOnly;
     reset();
   }
 
@@ -66,27 +73,30 @@ public class RemoveMusicController extends Controller
     {
       return;
     }
-    boolean confirmed;
-    if (album != null)
+
+    boolean confirmed = removeFromAlbumOnly
+        ? viewHandler.openRemoveMusicWarning()   // fjernes kun fra albummet
+        : viewHandler.openDeleteWarning();       // slettes fra hele programmet
+    if (!confirmed)
     {
-      confirmed = viewHandler.openRemoveMusicWarning();   // fjernes kun fra albummet
+      return;
     }
-    else
+
+    try
     {
-      confirmed = viewHandler.openDeleteWarning();        // slettes fra hele programmet
-    }
-    if (confirmed)
-    {
-      // TODO: album != null: fjern selectedMusic fra albummet via modellen
-      for(Music music : selectedMusic)
+      if (removeFromAlbumOnly)
       {
-        if(album != null)
-        {
-          album.remove(music);
-        }
+        model.removeMusicFromAlbum(album, selectedMusic);
       }
-      //       album == null: slet selectedMusic fra programmet via modellen
+      else
+      {
+        model.removeMusic(selectedMusic);
+      }
       viewHandler.close(root);
+    }
+    catch (IllegalStateException e)      // fx. hvis gemning til filen fejlede
+    {
+      new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
     }
   }
 

@@ -1,6 +1,7 @@
 package view;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -59,6 +60,13 @@ public class AlbumSettingsController extends Controller
 
   @FXML private void onRemoveMusicClicked()
   {
+    if (album == null)
+    {
+      // Et nyt album er ikke oprettet endnu, så der er intet at fjerne musik fra
+      new Alert(Alert.AlertType.INFORMATION,
+          "Gem albummet først, før du kan fjerne musik fra det.").showAndWait();
+      return;
+    }
     // TODO: hent kun albummets musik fra modellen i stedet for den tomme liste
     viewHandler.openRemoveMusicFromAlbum(album, List.of());
   }
