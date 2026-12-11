@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="900.0" prefWidth="800.0" userData="Music Library" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:controller="view.MainViewController" prefHeight="900.0" prefWidth="800.0" userData="Music Library" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <top>
-        <TextField fx:id="searchField" prefHeight="40.0" promptText="Search" style="-fx-font-size: 15;" BorderPane.alignment="CENTER">
+        <TextField fx:id="searchField" onKeyReleased="#onSearchTyped" prefHeight="40.0" promptText="Search" style="-fx-font-size: 15;" BorderPane.alignment="CENTER">
             <BorderPane.margin>
                 <Insets bottom="0.0" left="20.0" right="120.0" top="20.0" />
             </BorderPane.margin>
@@ -42,8 +42,8 @@
                         </ScrollPane>
                         <HBox alignment="CENTER" spacing="20.0">
                             <children>
-                                <Button fx:id="createAlbumButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #00a2e8; -fx-font-size: 16; -fx-cursor: hand;" text="Create New Album +" HBox.hgrow="ALWAYS" />
-                                <Button fx:id="removeAlbumButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-size: 16; -fx-cursor: hand;" text="Remove Album -" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="createAlbumButton" onAction="#onCreateAlbumClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #00a2e8; -fx-font-size: 16; -fx-cursor: hand;" text="Create New Album +" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="removeAlbumButton" onAction="#onRemoveAlbumClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-size: 16; -fx-cursor: hand;" text="Remove Album -" HBox.hgrow="ALWAYS" />
                             </children>
                         </HBox>
 
@@ -64,8 +64,8 @@
                         </ScrollPane>
                         <HBox alignment="CENTER" spacing="20.0">
                             <children>
-                                <Button fx:id="addMusicButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #22b14c; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="ADD+" HBox.hgrow="ALWAYS" />
-                                <Button fx:id="removeMusicButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="REMOVE-" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="addMusicButton" onAction="#onAddMusicClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #22b14c; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="ADD+" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="removeMusicButton" onAction="#onRemoveMusicClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="REMOVE-" HBox.hgrow="ALWAYS" />
                             </children>
                         </HBox>
 
