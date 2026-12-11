@@ -11,7 +11,6 @@ import model.MusicList;
 
 public class MainViewController extends Controller
 {
-  @javafx.fxml.FXML
   @FXML private TextField searchField;
   @FXML private ScrollPane searchResultsPane;
   @FXML private VBox searchResultsContainer;
