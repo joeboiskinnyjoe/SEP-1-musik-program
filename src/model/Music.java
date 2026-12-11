@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Music
 {
@@ -72,5 +73,22 @@ public class Music
   @Override public String toString()
   {
     return super.toString();
+  }
+
+  @Override public boolean equals(Object obj)
+  {
+    if (this == obj)
+    {
+      return true;
+    }
+
+    if (obj == null || getClass() != obj.getClass())
+    {
+      return false;
+    }
+
+    Music other = (Music) obj;
+
+    return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
   }
 }
