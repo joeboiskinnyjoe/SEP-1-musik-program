@@ -5,7 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:controller="view.MusicDetailController" prefHeight="700.0" prefWidth="700.0" userData="Music Details" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="700.0" prefWidth="700.0" userData="Music Details" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MusicDetailController">
     <top>
         <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
             <padding>
@@ -54,14 +54,12 @@
                                     <children>
                                         <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" />
                                         <Label fx:id="totalLengthLabel" style="-fx-font-size: 15;" />
-                                        <TextField fx:id="totalLengthField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>
                                 <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.rowIndex="3">
                                     <children>
                                         <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" />
                                         <Label fx:id="typeLabel" style="-fx-font-size: 15;" />
-                                        <TextField fx:id="typeField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>
                                 <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
