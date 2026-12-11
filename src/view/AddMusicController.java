@@ -20,7 +20,7 @@ public class AddMusicController extends Controller
   @FXML private TextField totalLengthField;
   @FXML private TextField typeField;
   @FXML private TextField releaseDateField;
-  @FXML private TextField genreField;
+  @FXML private TextField newSongGenreField;
   @FXML private TextField locationField;
   @FXML private TextArea specificsArea;
   @FXML private ImageView coverImageView;
@@ -39,7 +39,7 @@ public class AddMusicController extends Controller
     totalLengthField.setText("");
     typeField.setText("");
     releaseDateField.setText("");
-    genreField.setText("");
+    newSongGenreField.setText("");
     locationField.setText("");
     specificsArea.setText("");
     newSongTitleField.setText("");
