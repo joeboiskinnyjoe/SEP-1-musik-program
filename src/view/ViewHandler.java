@@ -96,7 +96,7 @@ public class ViewHandler
   public void openRemoveMusicFromAlbum(MusicList album, List<Music> albumMusic)
   {
     RemoveMusicController controller = loadController("RemoveMusicView.fxml");
-    controller.setup(albumMusic, album, true);
+    controller.setup(albumMusic, album);
     showPopup(controller.getRoot());
   }
 
@@ -104,7 +104,7 @@ public class ViewHandler
   public void openDeleteMusic(List<Music> allMusic)
   {
     RemoveMusicController controller = loadController("RemoveMusicView.fxml");
-    controller.setup(allMusic, null, false);
+    controller.setup(allMusic, null);
     showPopup(controller.getRoot());
   }
 
@@ -173,6 +173,9 @@ public class ViewHandler
   {
     try
     {
+      System.out.println("Loading: " + fxmlFile);
+      System.out.println(getClass().getResource(fxmlFile));
+
       FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
       Region root = loader.load();
       T controller = loader.getController();

@@ -1,0 +1,28 @@
+.album-card {
+    -fx-background-color: #c0c0c0;
+    -fx-background-radius: 6;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.album-card:hover {
+    -fx-background-color: #dcdcdc;
+    -fx-border-color: #1e6fd9;
+}
+
+/* Sættes på kortet af Java-koden, når det er valgt */
+.album-card-selected,
+.album-card-selected:hover {
+    -fx-background-color: #b3d4ff;
+    -fx-border-color: #1e6fd9;
+    -fx-border-width: 3;
+}
+
+/* Sættes på kortet af Java-koden, når det er markeret til fjernelse */
+.album-card-remove-selected,
+.album-card-remove-selected:hover {
+    -fx-border-color: #e01b24;
+    -fx-border-width: 3;
+}
