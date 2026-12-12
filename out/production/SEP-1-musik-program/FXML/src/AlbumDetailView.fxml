@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:controller="view.AlbumDetailController" prefHeight="650.0" prefWidth="700.0" userData="Album info viewer" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <top>
         <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
             <padding>
