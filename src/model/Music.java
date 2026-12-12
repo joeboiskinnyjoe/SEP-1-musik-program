@@ -11,6 +11,7 @@ public class Music
   private ArrayList<Song> songs;
   private Date releaseDate;
   private ArrayList<Tag> tags;
+  private Artist musicComposer;
 
   public Music(String title)
   {
@@ -137,6 +138,16 @@ public class Music
       total += song.getLength().getTotalTime();
     }
     return total;
+  }
+
+  public Artist getMusicComposer()
+  {
+    return musicComposer;
+  }
+
+  public void setMusicComposer(Artist musicComposer)
+  {
+    this.musicComposer = musicComposer;
   }
 
   @Override public String toString()
