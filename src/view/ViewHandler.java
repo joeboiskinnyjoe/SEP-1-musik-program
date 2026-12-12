@@ -173,9 +173,6 @@ public class ViewHandler
   {
     try
     {
-      System.out.println("Loading: " + fxmlFile);
-      System.out.println(getClass().getResource(fxmlFile));
-
       FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
       Region root = loader.load();
       T controller = loader.getController();
