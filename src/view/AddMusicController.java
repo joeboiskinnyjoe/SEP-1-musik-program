@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import model.Song;
 
@@ -15,7 +16,7 @@ public class AddMusicController extends Controller
   @FXML private TextField titleField;
   @FXML private TextField artistField;
   @FXML private TextField totalLengthField;
-  @FXML private TextField typeField;
+  @FXML private ComboBox<String> typeComboBox;
   @FXML private TextField releaseDateField;
   @FXML private TextField newSongGenreField;
   @FXML private TextField locationField;
@@ -33,6 +34,12 @@ public class AddMusicController extends Controller
   @FXML private TableColumn<Song, String> songArtistColumn;
   @FXML private TableColumn<Song, String> songLengthColumn;
   @FXML private TableColumn<Song, String> songGenreColumn;
+  @FXML private VBox typeSpecificFields;
+  @FXML private Label extraField1Label;
+  @FXML private Label extraField2Label;
+  @FXML private TextField extraField1;
+  @FXML private TextField extraField2;
+
 
   private File chosenCover;
 
@@ -41,7 +48,7 @@ public class AddMusicController extends Controller
     titleField.setText("");
     artistField.setText("");
     totalLengthField.setText("");
-    typeField.setText("");
+    typeComboBox.getSelectionModel().clearSelection();
     releaseDateField.setText("");
     newSongGenreField.setText("");
     locationField.setText("");
@@ -53,6 +60,10 @@ public class AddMusicController extends Controller
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
     chosenCover = null;
+    newSongReleaseDateField.clear();
+    tagField.clear();
+    extraField1.clear();
+    extraField2.clear();
   }
 
   @FXML private void onChooseCoverClicked()
@@ -154,7 +165,97 @@ public class AddMusicController extends Controller
         throw new IllegalArgumentException("Title cannot be empty");
       }
 
-      model.Music music = new model.Music(title);
+      String selectedType = typeComboBox.getValue();
+
+      if (selectedType == null)
+      {
+        throw new IllegalArgumentException(
+            "Please select a music type");
+      }
+
+      model.Music music;
+
+      if (selectedType.equals("CD"))
+      {
+        String cdType = extraField1.getText().trim();
+        String authenticType = extraField2.getText().trim();
+
+        if (cdType.isEmpty() || authenticType.isEmpty())
+        {
+          throw new IllegalArgumentException(
+              "Please fill out all CD fields");
+        }
+
+        music = new model.CD(title, cdType, authenticType);
+      }
+      else if (selectedType.equals("Vinyl"))
+      {
+        String color = extraField1.getText().trim();
+        String songsOnSideBText = extraField2.getText().trim();
+
+        if (color.isEmpty() || songsOnSideBText.isEmpty())
+        {
+          throw new IllegalArgumentException(
+              "Please fill out all Vinyl fields");
+        }
+
+        int songsOnSideB = Integer.parseInt(songsOnSideBText);
+
+        music = new model.Vinyl(title, color, songsOnSideB);
+      }
+      else if (selectedType.equals("CassetteTape"))
+      {
+        String tapeLengthText = extraField1.getText().trim();
+
+        if (tapeLengthText.isEmpty())
+        {
+          throw new IllegalArgumentException(
+              "Please enter tape length");
+        }
+
+        int tapeLength = Integer.parseInt(tapeLengthText);
+
+        music = new model.CassetteTape(title, tapeLength);
+      }
+      else
+      {
+        throw new IllegalArgumentException(
+            "Invalid music type");
+      }
+
+      String artistName = artistField.getText().trim();
+
+      if (!artistName.isEmpty())
+      {
+        model.Artist artist =
+            new model.Artist(artistName, 0, artistName);
+
+        music.setMusicComposer(artist);
+      }
+
+      String releaseDateText = releaseDateField.getText().trim();
+
+      if (!releaseDateText.isEmpty())
+      {
+        if (!releaseDateText.matches("\\d{2}/\\d{2}/\\d{4}"))
+        {
+          throw new IllegalArgumentException(
+              "Release date must be in DD/MM/YYYY format");
+        }
+
+        String[] parts = releaseDateText.split("/");
+
+        int day = Integer.parseInt(parts[0]);
+        int month = Integer.parseInt(parts[1]);
+        int year = Integer.parseInt(parts[2]);
+
+        model.Date releaseDate =
+            new model.Date(day, month, year);
+
+        music.setMusicReleaseDate(releaseDate);
+        System.out.println("Release date after saving: "
+            + music.getMusicReleaseDate());
+      }
 
       for (Song song : songTable.getItems())
       {
@@ -178,8 +279,65 @@ public class AddMusicController extends Controller
   }
 
   @FXML
+  private void onTypeChanged()
+  {
+    String selectedType = typeComboBox.getValue();
+
+    if (selectedType == null)
+    {
+      typeSpecificFields.setVisible(false);
+      typeSpecificFields.setManaged(false);
+      return;
+    }
+
+    typeSpecificFields.setVisible(true);
+    typeSpecificFields.setManaged(true);
+
+    // Gør alle felter synlige som udgangspunkt
+    extraField1Label.setVisible(true);
+    extraField1Label.setManaged(true);
+
+    extraField2Label.setVisible(true);
+    extraField2Label.setManaged(true);
+
+    extraField1.setVisible(true);
+    extraField1.setManaged(true);
+
+    extraField2.setVisible(true);
+    extraField2.setManaged(true);
+
+    // Ryd tidligere indtastninger
+    extraField1.clear();
+    extraField2.clear();
+
+    if (selectedType.equals("CD"))
+    {
+      extraField1Label.setText("Type:");
+      extraField2Label.setText("Authentic Type:");
+    }
+    else if (selectedType.equals("Vinyl"))
+    {
+      extraField1Label.setText("Color:");
+      extraField2Label.setText("Songs on Side B:");
+    }
+    else if (selectedType.equals("CassetteTape"))
+    {
+      extraField1Label.setText("Tape Length:");
+
+      extraField2Label.setVisible(false);
+      extraField2Label.setManaged(false);
+
+      extraField2.setVisible(false);
+      extraField2.setManaged(false);
+    }
+  }
+
+
+  @FXML
   public void initialize()
   {
+    typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
+
     songTitleColumn.setCellValueFactory(
         cellData -> new SimpleStringProperty(
             cellData.getValue().getName()));

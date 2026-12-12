@@ -6,13 +6,14 @@ public class MusicList
 {
   private String listTitle;
   private ArrayList<Music> music;
-  private ArrayList<Tag> tags;
+  private Tag tag;
+  private String info;
 
   public MusicList(String listTitle)
   {
     this.listTitle = listTitle;
     this.music = new ArrayList<>();
-    this.tags = new ArrayList<>();
+    this.info = "";
   }
 
   public String getListTitle()
@@ -194,32 +195,15 @@ public class MusicList
       }
     }
   }
-  public void addTag(Tag tag)
-  {
-    if (tag == null)
-    {
-      throw new IllegalArgumentException("Tag cannot be null");
-    }
 
-    if (!tags.contains(tag))
-    {
-      tags.add(tag);
-    }
+  public Tag getTag()
+  {
+    return tag;
   }
 
-  public void removeTag(Tag tag)
+  public void setTag(Tag tag)
   {
-    tags.remove(tag);
-  }
-
-  public boolean hasTag(Tag tag)
-  {
-    return tags.contains(tag);
-  }
-
-  public ArrayList<Tag> getTags()
-  {
-    return new ArrayList<>(tags);
+    this.tag = tag;
   }
 
   @Override public String toString()

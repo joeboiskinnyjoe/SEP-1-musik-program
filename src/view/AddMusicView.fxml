@@ -5,7 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:controller="view.AddMusicController" prefHeight="800.0" prefWidth="700.0" userData="Add Music" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="800.0" prefWidth="700.0" userData="Add Music" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.AddMusicController">
     <center>
         <VBox spacing="12.0" BorderPane.alignment="CENTER">
             <padding>
@@ -32,7 +32,7 @@
                                 <TextField fx:id="totalLengthField" promptText="hh:mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" GridPane.rowIndex="3" />
-                                <TextField fx:id="typeField" promptText="Type" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308" onAction="#onTypeChanged" promptText="Select music type" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Date of Release:" GridPane.rowIndex="4" />
                                 <TextField fx:id="releaseDateField" promptText="DD/MM/YYYY" GridPane.columnIndex="1" GridPane.rowIndex="4" />
@@ -77,40 +77,19 @@
 
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
                     <children>
-                        <TextField fx:id="newSongTitleField"
-                                   prefHeight="26.0"
-                                   prefWidth="96.0"
-                                   promptText="Song title"
-                                   HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newSongTitleField" prefHeight="26.0" prefWidth="96.0" promptText="Song title" HBox.hgrow="ALWAYS" />
 
-                        <TextField fx:id="newSongLengthField"
-                                   prefHeight="26.0"
-                                   prefWidth="100.0"
-                                   promptText="hh:mm:ss" />
+                        <TextField fx:id="newSongLengthField" prefHeight="26.0" prefWidth="100.0" promptText="hh:mm:ss" />
 
-                        <TextField fx:id="newSongArtistField"
-                                   prefHeight="26.0"
-                                   prefWidth="88.0"
-                                   promptText="Song artist"
-                                   HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newSongArtistField" prefHeight="26.0" prefWidth="88.0" promptText="Song artist" HBox.hgrow="ALWAYS" />
 
-                        <TextField fx:id="newSongGenreField"
-                                   prefWidth="90.0"
-                                   promptText="Genre" />
+                        <TextField fx:id="newSongGenreField" prefWidth="90.0" promptText="Genre" />
 
-                        <TextField fx:id="newSongReleaseDateField"
-                                   prefWidth="110.0"
-                                   promptText="DD/MM/YYYY" />
+                        <TextField fx:id="newSongReleaseDateField" prefWidth="110.0" promptText="DD/MM/YYYY" />
 
-                        <Button fx:id="addSongButton"
-                                mnemonicParsing="false"
-                                onAction="#onAddSongClicked"
-                                text="Add +" />
+                        <Button fx:id="addSongButton" mnemonicParsing="false" onAction="#onAddSongClicked" text="Add +" />
 
-                        <Button fx:id="removeSongButton"
-                                mnemonicParsing="false"
-                                onAction="#onRemoveSongClicked"
-                                text="Remove -" />
+                        <Button fx:id="removeSongButton" mnemonicParsing="false" onAction="#onRemoveSongClicked" text="Remove -" />
                     </children>
                 </HBox>
 
@@ -123,30 +102,38 @@
 
                     <children>
 
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;"
-                               text="Location of Creation:" />
-                        <TextField fx:id="locationField"
-                                   promptText="Location of creation"
-                                   GridPane.columnIndex="1" />
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Location of Creation:" />
+                        <TextField fx:id="locationField" promptText="Location of creation" GridPane.columnIndex="1" />
 
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;"
-                               text="Tag:"
-                               GridPane.rowIndex="1" />
-                        <TextField fx:id="tagField"
-                                   promptText="Tag"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="1" />
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Tag:" GridPane.rowIndex="1" />
+                        <TextField fx:id="tagField" promptText="Tag" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;"
-                               text="Specifics:"
-                               GridPane.rowIndex="2"
-                               GridPane.valignment="TOP" />
-                        <TextArea fx:id="specificsArea"
-                                  prefRowCount="3"
-                                  promptText="Specifics"
-                                  wrapText="true"
-                                  GridPane.columnIndex="1"
-                                  GridPane.rowIndex="2" />
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Specifics:" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+                        <HBox spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+
+                            <children>
+
+                                <TextArea fx:id="specificsArea" prefRowCount="3" prefWidth="300.0" promptText="Specifics" wrapText="true" HBox.hgrow="ALWAYS" />
+
+                                <VBox fx:id="typeSpecificFields" managed="false" prefWidth="250.0" spacing="8.0" visible="false">
+
+                                    <children>
+
+                                        <Label fx:id="extraField1Label" text="Extra field 1:" />
+
+                                        <TextField fx:id="extraField1" />
+
+                                        <Label fx:id="extraField2Label" text="Extra field 2:" />
+
+                                        <TextField fx:id="extraField2" />
+
+                                    </children>
+
+                                </VBox>
+
+                            </children>
+
+                        </HBox>
 
                     </children>
 
