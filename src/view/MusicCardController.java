@@ -21,10 +21,10 @@ public class MusicCardController
 
     titleLabel.setText(music.getTitle());
 
-    if (music.getMusicArtist() != null)
+    if (music.getMusicComposer() != null)
     {
       artistLabel.setText(
-          music.getMusicArtist().getStageName());
+          music.getMusicComposer().getStageName());
     }
     else
     {
@@ -40,23 +40,6 @@ public class MusicCardController
     }
     else
     {
-      releaseDateLabel.setText("-");
-    }
-
-    //----------midlertidigt-----------//
-    if (!music.getSongs().isEmpty())
-    {
-      Song firstSong = music.getSongs().get(0);
-
-      artistLabel.setText(
-          firstSong.getArtist().getStageName());
-
-      releaseDateLabel.setText(
-          firstSong.getCreationDate().toString());
-    }
-    else
-    {
-      artistLabel.setText("-");
       releaseDateLabel.setText("-");
     }
   }
