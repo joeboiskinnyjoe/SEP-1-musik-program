@@ -3,6 +3,7 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import model.Music;
+import model.Song;
 
 // Et kort er IKKE en Controller: det indlæses mange gange og får sit objekt via setMusic.
 public class MusicCardController
@@ -17,10 +18,47 @@ public class MusicCardController
   public void setMusic(Music music)
   {
     this.music = music;
+
     titleLabel.setText(music.getTitle());
-    artistLabel.setText(String.valueOf(music.getArtist()));
+
+    if (music.getMusicArtist() != null)
+    {
+      artistLabel.setText(
+          music.getMusicArtist().getStageName());
+    }
+    else
+    {
+      artistLabel.setText("-");
+    }
+
     typeLabel.setText(music.getType());
-    releaseDateLabel.setText(String.valueOf(music.getSong(0)));
+
+    if (music.getMusicReleaseDate() != null)
+    {
+      releaseDateLabel.setText(
+          music.getMusicReleaseDate().toString());
+    }
+    else
+    {
+      releaseDateLabel.setText("-");
+    }
+
+    //----------midlertidigt-----------//
+    if (!music.getSongs().isEmpty())
+    {
+      Song firstSong = music.getSongs().get(0);
+
+      artistLabel.setText(
+          firstSong.getArtist().getStageName());
+
+      releaseDateLabel.setText(
+          firstSong.getCreationDate().toString());
+    }
+    else
+    {
+      artistLabel.setText("-");
+      releaseDateLabel.setText("-");
+    }
   }
 
   public Music getMusic()
