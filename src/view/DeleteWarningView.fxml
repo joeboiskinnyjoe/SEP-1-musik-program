@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane fx:controller="view.DeleteWarningController" prefHeight="200.0" prefWidth="360.0" userData="Warning" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="200.0" prefWidth="360.0" userData="Warning" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.DeleteWarningController">
     <center>
         <VBox alignment="CENTER" spacing="15.0" BorderPane.alignment="CENTER">
             <padding>
@@ -22,8 +19,8 @@
     <bottom>
         <HBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="cancelButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #c0c0c0; -fx-font-size: 16; -fx-cursor: hand;" text="Cancel" HBox.hgrow="ALWAYS" />
-                <Button fx:id="deleteButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-size: 16; -fx-cursor: hand;" text="Delete" HBox.hgrow="ALWAYS" />
+                <Button fx:id="cancelButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onCancelClicked" prefHeight="40.0" style="-fx-background-color: #c0c0c0; -fx-font-size: 16; -fx-cursor: hand;" text="Cancel" HBox.hgrow="ALWAYS" />
+                <Button fx:id="deleteButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onDeleteClicked" prefHeight="40.0" style="-fx-background-color: #ed1c24; -fx-font-size: 16; -fx-cursor: hand;" text="Delete" HBox.hgrow="ALWAYS" />
             </children>
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="10.0" />

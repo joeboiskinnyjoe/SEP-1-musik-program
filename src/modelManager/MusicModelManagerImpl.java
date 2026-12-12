@@ -86,4 +86,13 @@ public class MusicModelManagerImpl implements MusicModelManager
     musicList.addMusic(music);
   }
 
+  @Override public void addAlbum(MusicList album)
+  {
+    if (album == null)
+    {
+      throw new IllegalArgumentException("Album cannot be null");
+    }
+
+    albums.add(album);
+  }
 }

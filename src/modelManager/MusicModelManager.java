@@ -14,4 +14,5 @@ public interface MusicModelManager
   List<Music> getAllMusic();
   void removeAlbum(MusicList album);
   void addMusic(Music music);
+  void addAlbum(MusicList album);
 }
