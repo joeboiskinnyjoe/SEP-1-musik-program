@@ -80,4 +80,10 @@ public class MusicModelManagerImpl implements MusicModelManager
     albums.remove(album);
   }
 
+  @Override
+  public void addMusic(Music music)
+  {
+    musicList.addMusic(music);
+  }
+
 }
