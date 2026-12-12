@@ -17,10 +17,30 @@ public class MusicCardController
   public void setMusic(Music music)
   {
     this.music = music;
+
     titleLabel.setText(music.getTitle());
-    artistLabel.setText(String.valueOf(music.getArtist()));
+
+    if (music.getMusicArtist() != null)
+    {
+      artistLabel.setText(
+          music.getMusicArtist().getStageName());
+    }
+    else
+    {
+      artistLabel.setText("-");
+    }
+
     typeLabel.setText(music.getType());
-    releaseDateLabel.setText(String.valueOf(music.getSong(0)));
+
+    if (music.getMusicReleaseDate() != null)
+    {
+      releaseDateLabel.setText(
+          music.getMusicReleaseDate().toString());
+    }
+    else
+    {
+      releaseDateLabel.setText("-");
+    }
   }
 
   public Music getMusic()

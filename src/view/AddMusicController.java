@@ -1,5 +1,6 @@
 package view;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -28,6 +29,10 @@ public class AddMusicController extends Controller
   @FXML private TableColumn<Song, String> songReleaseDateColumn;
   @FXML private TextField newSongReleaseDateField;
   @FXML private TextField tagField;
+  @FXML private TableColumn<Song, String> songTitleColumn;
+  @FXML private TableColumn<Song, String> songArtistColumn;
+  @FXML private TableColumn<Song, String> songLengthColumn;
+  @FXML private TableColumn<Song, String> songGenreColumn;
 
   private File chosenCover;
 
@@ -103,7 +108,9 @@ public class AddMusicController extends Controller
 
       model.Date creationDate = new model.Date(11, 12, 2026);
 
-      model.Genre genre = new model.Genre("any genre");
+      String genreName = newSongGenreField.getText().trim();
+
+      model.Genre genre = new model.Genre(genreName);
 
       Song song = new Song(title, songLength, songArtist, creationDate, genre);
 
@@ -112,6 +119,8 @@ public class AddMusicController extends Controller
       newSongTitleField.clear();
       newSongLengthField.clear();
       newSongArtistField.clear();
+      newSongGenreField.clear();
+      newSongReleaseDateField.clear();
     }
     catch (IllegalArgumentException e)
     {
@@ -168,5 +177,23 @@ public class AddMusicController extends Controller
     viewHandler.close(root);
   }
 
-
+  @FXML
+  public void initialize()
+  {
+    songTitleColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getName()));
+    songArtistColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getArtist().getStageName()));
+    songLengthColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getLength().toString()));
+    songGenreColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getGenre().getGenreName()));
+    songReleaseDateColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getCreationDate().toString()));
+  }
 }
