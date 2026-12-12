@@ -36,7 +36,16 @@ public class AlbumSettingsController extends Controller
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
     chosenCover = null;
-    // TODO: hvis album != null, så fyld felterne ud fra albummet
+    if (album != null)
+    {
+      albumNameField.setText(album.getListTitle());
+      albumDescriptionArea.setText(album.getDescription());
+
+      if (album.getCoverPath() != null)
+      {
+        showCover(new File(album.getCoverPath()));
+      }
+    }
   }
 
   @FXML private void onChooseCoverClicked()
@@ -55,6 +64,11 @@ public class AlbumSettingsController extends Controller
 
   @FXML private void onAddMusicClicked()
   {
+    if (album == null)
+    {
+      showMessage("Save the album first, before you add music to it.");
+      return;
+    }
     viewHandler.openAddMusicToAlbum(album);
   }
 
@@ -62,23 +76,83 @@ public class AlbumSettingsController extends Controller
   {
     if (album == null)
     {
-      // Et nyt album er ikke oprettet endnu, så der er intet at fjerne musik fra
-      new Alert(Alert.AlertType.INFORMATION,
-          "Gem albummet først, før du kan fjerne musik fra det.").showAndWait();
+      showMessage("Save the album first, before you remove music to it.");
       return;
     }
-    // TODO: hent kun albummets musik fra modellen i stedet for den tomme liste
-    viewHandler.openRemoveMusicFromAlbum(album, List.of());
+    viewHandler.openRemoveMusicFromAlbum(album, List.copyOf(album.getMusic()));
   }
 
   @FXML private void onConfirmClicked()
   {
-    // TODO: valider navnet, bed modellen om at oprette/opdatere albummet
+    String name = albumNameField.getText().trim();
+
+    if (name.isEmpty())
+    {
+      showMessage("The album must have a name.");
+      return;
+    }
+
+    // To albums må ikke hedde det samme
+    for (MusicList other : model.getAllAlbums())
+    {
+      if (other != album && other.getListTitle().equalsIgnoreCase(name))
+      {
+        showMessage("There is already an album with this name.");
+        return;
+      }
+    }
+
+    if (album == null)
+    {
+      album = new MusicList(name);
+      model.addAlbum(album);
+    }
+    else
+    {
+      album.setListTitle(name);
+    }
+
+    album.setDescription(albumDescriptionArea.getText());
+
+    if (chosenCover != null)
+    {
+      album.setCoverPath(chosenCover.getAbsolutePath());
+    }
+
     viewHandler.close(root);
   }
+
 
   @FXML private void onCancelClicked()
   {
     viewHandler.close(root);
+  }
+  @FXML private void onSaveClicked()
+  {
+    String titlen = albumNameField.getText();
+    if (titlen.isBlank())
+    {
+      return; // et album skal have en titel
+    }
+
+    if (album == null)
+    {
+      model.addAlbum(new MusicList(titlen)); // nyt album
+    }
+    else
+    {
+      album.setListTitle(titlen); // ret et eksisterende album
+    }
+
+    viewHandler.close(root);
+  }
+  private void showCover(File file)
+  {
+    coverImageView.setImage(new Image(file.toURI().toString()));
+    coverPlaceholderLabel.setVisible(false);
+  }
+  private void showMessage(String text)
+  {
+    new Alert(Alert.AlertType.INFORMATION, text).showAndWait();
   }
 }
