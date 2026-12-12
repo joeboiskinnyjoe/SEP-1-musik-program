@@ -1,11 +1,7 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
@@ -29,6 +25,9 @@ public class AddMusicController extends Controller
   @FXML private TextField newSongTitleField;
   @FXML private TextField newSongLengthField;
   @FXML private TextField newSongArtistField;
+  @FXML private TableColumn<Song, String> songReleaseDateColumn;
+  @FXML private TextField newSongReleaseDateField;
+  @FXML private TextField tagField;
 
   private File chosenCover;
 
@@ -166,4 +165,6 @@ public class AddMusicController extends Controller
   {
     viewHandler.close(root);
   }
+
+
 }
