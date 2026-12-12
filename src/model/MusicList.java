@@ -152,6 +152,22 @@ public class MusicList
     return result;
   }
 
+  public ArrayList<Music> getMusicByMusicComposer(String musicComposer)
+  {
+    ArrayList<Music> result = new ArrayList<>();
+
+    for (Music m : music)
+    {
+      if (m.getMusicComposer() != null &&
+              m.getMusicComposer().getStageName().equals(musicComposer))
+      {
+        result.add(m);
+      }
+    }
+
+    return result;
+  }
+
   public Music getMusicByIndex(int index)
   {
     return music.get(index);
