@@ -13,5 +13,5 @@ public interface MusicModelManager
   List<Music> searchMusic(String text);
   List<Music> getAllMusic();
   void removeAlbum(MusicList album);
-
+  void addMusic(Music music);
 }

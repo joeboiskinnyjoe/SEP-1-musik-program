@@ -152,6 +152,8 @@ public class AddMusicController extends Controller
         music.addSong(song);
       }
 
+      model.addMusic(music);
+
       viewHandler.close(root);
     }
     catch (IllegalArgumentException e)
