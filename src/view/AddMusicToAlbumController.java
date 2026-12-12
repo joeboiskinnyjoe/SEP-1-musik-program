@@ -2,6 +2,7 @@ package view;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import model.MusicList;
 import model.Music;
@@ -11,6 +12,8 @@ import java.util.List;
 
 public class AddMusicToAlbumController extends Controller
 {
+  private static final String SELECTED = "album-card-selected";
+
   @FXML private TextField searchField;
   @FXML private VBox musicListContainer;
 
@@ -33,9 +36,46 @@ public class AddMusicToAlbumController extends Controller
   private void updateList()
   {
     musicListContainer.getChildren().clear();
-    // TODO: lav et kort pr. musik (evt. filtreret på searchField)
-    //   Klik på et kort: tilføj/fjern i selectedMusic og skift CSS-klasse
-    //   "album-card-selected" på kortet.
+    if (album == null)   // init() kalder reset(), før setAlbum() er kaldt
+    {
+      return;
+    }
+
+    String search = searchField.getText().trim().toLowerCase();
+
+    for (Music music : model.getAllMusic())
+    {
+      if (album.getMusic().contains(music))
+      {
+        continue;   // allerede i albummet
+      }
+      if (!search.isEmpty() && !music.getTitle().toLowerCase().contains(search))
+      {
+        continue;   // matcher ikke søgningen
+      }
+
+      Region card = viewHandler.createMusicCard(music);
+      if (selectedMusic.contains(music))
+      {
+        card.getStyleClass().add(SELECTED);   // bevar markeringen, når listen filtreres
+      }
+      card.setOnMouseClicked(e -> toggleSelected(card, music));
+      musicListContainer.getChildren().add(card);
+    }
+  }
+
+  private void toggleSelected(Region card, Music music)
+  {
+    if (selectedMusic.contains(music))
+    {
+      selectedMusic.remove(music);
+      card.getStyleClass().remove(SELECTED);
+    }
+    else
+    {
+      selectedMusic.add(music);
+      card.getStyleClass().add(SELECTED);
+    }
   }
 
   @FXML private void onSearchTyped()
@@ -45,13 +85,22 @@ public class AddMusicToAlbumController extends Controller
 
   @FXML private void onAddClicked()
   {
-    // TODO: tilføj selectedMusic til album via modellen
+    for (Music music : selectedMusic)
+    {
+      album.addMusic(music);
+    }
     viewHandler.close(root);
   }
 
   @FXML private void onAddAllClicked()
   {
-    // TODO: tilføj al musik (som ikke allerede er i albummet) til album
+    for (Music music : model.getAllMusic())
+    {
+      if (!album.getMusic().contains(music))
+      {
+        album.addMusic(music);
+      }
+    }
     viewHandler.close(root);
   }
 }
