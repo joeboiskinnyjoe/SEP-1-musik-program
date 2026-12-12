@@ -7,11 +7,13 @@ public class MusicList
   private String listTitle;
   private ArrayList<Music> music;
   private Tag tag;
+  private String info;
 
   public MusicList(String listTitle)
   {
     this.listTitle = listTitle;
     this.music = new ArrayList<>();
+    this.info = "";
   }
 
   public String getListTitle()
