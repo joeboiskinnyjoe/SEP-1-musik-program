@@ -5,7 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="800.0" prefWidth="700.0" userData="Add Music" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:controller="view.AddMusicController" prefHeight="800.0" prefWidth="700.0" userData="Add Music" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
     <center>
         <VBox spacing="12.0" BorderPane.alignment="CENTER">
             <padding>
@@ -29,7 +29,7 @@
                                 <TextField fx:id="artistField" promptText="Artist" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" GridPane.rowIndex="2" />
-                                <TextField fx:id="totalLengthField" promptText="hh:mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="totalLengthField" promptText="mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" GridPane.rowIndex="3" />
                                 <TextField fx:id="typeField" promptText="Type" GridPane.columnIndex="1" GridPane.rowIndex="3" />
@@ -37,13 +37,13 @@
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Date of Release:" GridPane.rowIndex="4" />
                                 <TextField fx:id="releaseDateField" promptText="DD/MM/YYYY" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                             </children>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
                         </GridPane>
                         <VBox alignment="TOP_CENTER" spacing="8.0">
                             <children>
@@ -63,9 +63,10 @@
                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Songs:" />
                 <TableView fx:id="songTable" prefHeight="150.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="songTitleColumn" prefWidth="300.0" text="Title" />
-                        <TableColumn fx:id="songLengthColumn" prefWidth="150.0" text="Length" />
-                        <TableColumn fx:id="songArtistColumn" prefWidth="200.0" text="Artist" />
+                        <TableColumn fx:id="songTitleColumn" prefWidth="220.0" text="Title" />
+                        <TableColumn fx:id="songLengthColumn" prefWidth="90.0" text="Length" />
+                        <TableColumn fx:id="songArtistColumn" prefWidth="210.0" text="Artist" />
+                        <TableColumn fx:id="songGenreColumn" prefWidth="130.0" text="Genre" />
                     </columns>
                     <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -73,9 +74,10 @@
                 </TableView>
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
                     <children>
-                        <TextField fx:id="newSongTitleField" promptText="Song title" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="newSongLengthField" prefWidth="80.0" promptText="hh:mm:ss" />
-                        <TextField fx:id="newSongArtistField" promptText="Song artist" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newSongTitleField" prefHeight="26.0" prefWidth="96.0" promptText="Song title" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newSongLengthField" prefHeight="26.0" prefWidth="124.0" promptText="hh:mm:ss" />
+                        <TextField fx:id="newSongArtistField" prefHeight="26.0" prefWidth="88.0" promptText="Song artist" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newSongGenreField" prefWidth="105.0" promptText="Genre" />
                         <Button fx:id="addSongButton" mnemonicParsing="false" onAction="#onAddSongClicked" text="Add +" />
                         <Button fx:id="removeSongButton" mnemonicParsing="false" onAction="#onRemoveSongClicked" text="Remove -" />
                     </children>
@@ -88,20 +90,16 @@
                         <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
                     <children>
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Genre:" />
-                        <TextField fx:id="genreField" promptText="Genre" GridPane.columnIndex="1" />
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Location of Creation:" />
+                        <TextField fx:id="locationField" promptText="Location of creation" GridPane.columnIndex="1" />
 
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Location of Creation:" GridPane.rowIndex="1" />
-                        <TextField fx:id="locationField" promptText="Location of creation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Specifics:" GridPane.rowIndex="2" GridPane.valignment="TOP" />
-                        <TextArea fx:id="specificsArea" prefRowCount="3" promptText="Specifics" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Specifics:" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <TextArea fx:id="specificsArea" prefRowCount="3" promptText="Specifics" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     </children>
-               <rowConstraints>
-                  <RowConstraints />
-                  <RowConstraints />
-                  <RowConstraints />
-               </rowConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
                 </GridPane>
 
             </children>

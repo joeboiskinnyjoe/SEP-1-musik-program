@@ -1,11 +1,8 @@
 package view;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
@@ -20,7 +17,7 @@ public class AddMusicController extends Controller
   @FXML private TextField totalLengthField;
   @FXML private TextField typeField;
   @FXML private TextField releaseDateField;
-  @FXML private TextField genreField;
+  @FXML private TextField newSongGenreField;
   @FXML private TextField locationField;
   @FXML private TextArea specificsArea;
   @FXML private ImageView coverImageView;
@@ -29,6 +26,13 @@ public class AddMusicController extends Controller
   @FXML private TextField newSongTitleField;
   @FXML private TextField newSongLengthField;
   @FXML private TextField newSongArtistField;
+  @FXML private TableColumn<Song, String> songReleaseDateColumn;
+  @FXML private TextField newSongReleaseDateField;
+  @FXML private TextField tagField;
+  @FXML private TableColumn<Song, String> songTitleColumn;
+  @FXML private TableColumn<Song, String> songArtistColumn;
+  @FXML private TableColumn<Song, String> songLengthColumn;
+  @FXML private TableColumn<Song, String> songGenreColumn;
 
   private File chosenCover;
 
@@ -39,7 +43,7 @@ public class AddMusicController extends Controller
     totalLengthField.setText("");
     typeField.setText("");
     releaseDateField.setText("");
-    genreField.setText("");
+    newSongGenreField.setText("");
     locationField.setText("");
     specificsArea.setText("");
     newSongTitleField.setText("");
@@ -104,7 +108,9 @@ public class AddMusicController extends Controller
 
       model.Date creationDate = new model.Date(11, 12, 2026);
 
-      model.Genre genre = new model.Genre("any genre");
+      String genreName = newSongGenreField.getText().trim();
+
+      model.Genre genre = new model.Genre(genreName);
 
       Song song = new Song(title, songLength, songArtist, creationDate, genre);
 
@@ -113,6 +119,8 @@ public class AddMusicController extends Controller
       newSongTitleField.clear();
       newSongLengthField.clear();
       newSongArtistField.clear();
+      newSongGenreField.clear();
+      newSongReleaseDateField.clear();
     }
     catch (IllegalArgumentException e)
     {
@@ -153,6 +161,8 @@ public class AddMusicController extends Controller
         music.addSong(song);
       }
 
+      model.addMusic(music);
+
       viewHandler.close(root);
     }
     catch (IllegalArgumentException e)
@@ -165,5 +175,25 @@ public class AddMusicController extends Controller
   @FXML private void onCancelClicked()
   {
     viewHandler.close(root);
+  }
+
+  @FXML
+  public void initialize()
+  {
+    songTitleColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getName()));
+    songArtistColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getArtist().getStageName()));
+    songLengthColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getLength().toString()));
+    songGenreColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getGenre().getGenreName()));
+    songReleaseDateColumn.setCellValueFactory(
+        cellData -> new SimpleStringProperty(
+            cellData.getValue().getCreationDate().toString()));
   }
 }

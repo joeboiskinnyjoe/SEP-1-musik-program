@@ -6,11 +6,13 @@ public class MusicList
 {
   private String listTitle;
   private ArrayList<Music> music;
+  private ArrayList<Tag> tags;
 
   public MusicList(String listTitle)
   {
     this.listTitle = listTitle;
     this.music = new ArrayList<>();
+    this.tags = new ArrayList<>();
   }
 
   public String getListTitle()
@@ -150,6 +152,22 @@ public class MusicList
     return result;
   }
 
+  public ArrayList<Music> getMusicByMusicComposer(String musicComposer)
+  {
+    ArrayList<Music> result = new ArrayList<>();
+
+    for (Music m : music)
+    {
+      if (m.getMusicComposer() != null &&
+              m.getMusicComposer().getStageName().equals(musicComposer))
+      {
+        result.add(m);
+      }
+    }
+
+    return result;
+  }
+
   public Music getMusicByIndex(int index)
   {
     return music.get(index);
@@ -175,6 +193,33 @@ public class MusicList
         return;
       }
     }
+  }
+  public void addTag(Tag tag)
+  {
+    if (tag == null)
+    {
+      throw new IllegalArgumentException("Tag cannot be null");
+    }
+
+    if (!tags.contains(tag))
+    {
+      tags.add(tag);
+    }
+  }
+
+  public void removeTag(Tag tag)
+  {
+    tags.remove(tag);
+  }
+
+  public boolean hasTag(Tag tag)
+  {
+    return tags.contains(tag);
+  }
+
+  public ArrayList<Tag> getTags()
+  {
+    return new ArrayList<>(tags);
   }
 
   @Override public String toString()

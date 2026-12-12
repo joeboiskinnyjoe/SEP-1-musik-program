@@ -40,4 +40,50 @@ public class MusicModelManagerImpl implements MusicModelManager
     }
   }
 
+  @Override
+  public List<MusicList> getAllAlbums()
+  {
+    return albums;
+  }
+
+  @Override
+  public List<Music> searchMusic(String text)
+  {
+    List<Music> result = new ArrayList<>();
+
+    for (Music music : musicList.getMusic())
+    {
+      if (music.getTitle().toLowerCase()
+          .contains(text.toLowerCase()))
+      {
+        result.add(music);
+      }
+    }
+
+    return result;
+  }
+
+  @Override
+  public List<Music> getAllMusic()
+  {
+    return musicList.getMusic();
+  }
+
+  @Override
+  public void removeAlbum(MusicList album)
+  {
+    if (album == null)
+    {
+      throw new IllegalArgumentException("Album cannot be null");
+    }
+
+    albums.remove(album);
+  }
+
+  @Override
+  public void addMusic(Music music)
+  {
+    musicList.addMusic(music);
+  }
+
 }

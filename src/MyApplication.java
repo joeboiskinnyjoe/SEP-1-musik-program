@@ -15,4 +15,8 @@ public class MyApplication extends Application
     ViewHandler viewHandler = new ViewHandler(model);
     viewHandler.start(primaryStage);
   }
+  public static void main(String[] args)
+  {
+    launch(args);
+  }
 }

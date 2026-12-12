@@ -6,14 +6,15 @@ import java.util.Objects;
 public class Music
 {
   private String title;
-  private Artist artist;
   private PhysicalLocation physicalLocation;
   private ArrayList<Song> songs;
+  private Date releaseDate;
+  private Tag tag;
+  private Artist musicComposer;
 
   public Music(String title)
   {
     this.title = title;
-    this.artist = artist;
     this.songs = new ArrayList<>();
   }
 
@@ -32,10 +33,6 @@ public class Music
     songs.add(song);
   }
 
-  public Artist getArtist()
-  {
-    return artist;
-  }
   public String getType()
   {
     return getClass().getSimpleName();
@@ -47,7 +44,7 @@ public class Music
     {
       throw new IllegalStateException("There are no songs");
     }
-    if (index > songs.size() || index<0)
+    if (index >= songs.size() || index < 0)
     {
       throw new IllegalStateException("illegal index");
     }
@@ -79,14 +76,60 @@ public class Music
   {
     this.title = title;
   }
-  public void setArtist(Artist artist)
+
+  public Date getMusicReleaseDate()
   {
-    this.artist = artist;
+    return releaseDate;
+  }
+
+  public void setMusicReleaseDate(Date releaseDate)
+  {
+    this.releaseDate = releaseDate;
+  }
+
+  public Tag getTag()
+  {
+    return tag;
+  }
+
+  public void setTag(Tag tag)
+  {
+    this.tag = tag;
+  }
+
+  public void removeTag()
+  {
+    this.tag = null;
+  }
+
+  public boolean hasTag(Tag otherTag)
+  {
+    return tag != null && tag.equals(otherTag);
+  }
+
+  public int getTotalTime()
+  {
+    int total = 0;
+    for (Song song : songs)
+    {
+      total += song.getLength().getTotalTime();
+    }
+    return total;
+  }
+
+  public Artist getMusicComposer()
+  {
+    return musicComposer;
+  }
+
+  public void setMusicComposer(Artist musicComposer)
+  {
+    this.musicComposer = musicComposer;
   }
 
   @Override public String toString()
   {
-    return super.toString();
+    return title;
   }
 
   @Override public boolean equals(Object obj)
@@ -104,5 +147,10 @@ public class Music
     Music other = (Music) obj;
 
     return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
+  }
+
+  @Override public int hashCode()
+  {
+    return Objects.hash(title);
   }
 }
