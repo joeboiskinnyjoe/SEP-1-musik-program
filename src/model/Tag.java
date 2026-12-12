@@ -1,21 +1,23 @@
 package model;
+
 import java.util.Objects;
+
 public class Tag
 {
-    private final String name;
+    private final String tag;
 
-    public Tag(String name)
+    public Tag(String tag)
     {
-        if (name == null || name.trim().isEmpty())
+        if (tag == null || tag.trim().isEmpty())
         {
             throw new IllegalArgumentException("A tag must have a name");
         }
-        this.name = name.trim();
+        this.tag = tag.trim();
     }
 
-    public String getName()
+    public String getTag()
     {
-        return name;
+        return tag;
     }
 
     @Override public boolean equals(Object obj)
@@ -29,16 +31,16 @@ public class Tag
             return false;
         }
         Tag other = (Tag) obj;
-        return name.equalsIgnoreCase(other.name);
+        return tag.equalsIgnoreCase(other.tag);
     }
 
     @Override public int hashCode()
     {
-        return Objects.hash(name.toLowerCase());
+        return Objects.hash(tag.toLowerCase());
     }
 
     @Override public String toString()
     {
-        return name;
+        return tag;
     }
 }

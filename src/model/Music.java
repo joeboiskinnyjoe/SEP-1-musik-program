@@ -10,15 +10,13 @@ public class Music
   private PhysicalLocation physicalLocation;
   private ArrayList<Song> songs;
   private Date releaseDate;
-  private ArrayList<Tag> tags;
+  private Tag tag;
   private Artist musicComposer;
 
   public Music(String title)
   {
     this.title = title;
-    this.artist = artist;
     this.songs = new ArrayList<>();
-    this.tags = new ArrayList<>();
   }
 
   public String getTitle()
@@ -40,6 +38,7 @@ public class Music
   {
     return artist;
   }
+
   public String getType()
   {
     return getClass().getSimpleName();
@@ -51,7 +50,7 @@ public class Music
     {
       throw new IllegalStateException("There are no songs");
     }
-    if (index >= songs.size() || index<0)
+    if (index >= songs.size() || index < 0)
     {
       throw new IllegalStateException("illegal index");
     }
@@ -83,12 +82,11 @@ public class Music
   {
     this.title = title;
   }
+
   public void setArtist(Artist artist)
   {
     this.artist = artist;
   }
-
-  private Date releaseDate;
 
   public Date getMusicReleaseDate()
   {
@@ -100,34 +98,24 @@ public class Music
     this.releaseDate = releaseDate;
   }
 
-  private ArrayList<Tag> tags;
-
-  public void addTag(Tag tag)
+  public Tag getTag()
   {
-    if (tag == null)
-    {
-      throw new IllegalArgumentException("Tag cannot be null");
-    }
-
-    if (!tags.contains(tag))
-    {
-      tags.add(tag);
-    }
+    return tag;
   }
 
-  public void removeTag(Tag tag)
+  public void setTag(Tag tag)
   {
-    tags.remove(tag);
+    this.tag = tag;
   }
 
-  public boolean hasTag(Tag tag)
+  public void removeTag()
   {
-    return tags.contains(tag);
+    this.tag = null;
   }
 
-  public ArrayList<Tag> getTags()
+  public boolean hasTag(Tag otherTag)
   {
-    return new ArrayList<>(tags);
+    return tag != null && tag.equals(otherTag);
   }
 
   public int getTotalTime()
@@ -171,6 +159,7 @@ public class Music
 
     return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
   }
+
   @Override public int hashCode()
   {
     return Objects.hash(title);
