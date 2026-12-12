@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 
-<HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="20.0" styleClass="album-card" stylesheets="@musiccard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<HBox fx:controller="view.AlbumCardController" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="20.0" styleClass="album-card" stylesheets="@musiccard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>

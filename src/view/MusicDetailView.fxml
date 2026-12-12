@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="700.0" userData="Music Details" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MusicDetailController">
+    <top>
+        <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="0.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#onSettingsClicked" style="-fx-font-size: 22; -fx-background-color: transparent; -fx-cursor: hand;" text="⚙">
+                    <tooltip>
+                        <Tooltip text="Edit" />
+                    </tooltip>
+                </Button>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="0.0" />
+            </padding>
+            <children>
+
+                <!-- Top section: fields on the left, picture on the right -->
+                <HBox spacing="20.0">
+                    <children>
+                        <GridPane hgap="20.0" vgap="12.0" HBox.hgrow="ALWAYS">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="45.0" />
+                                <ColumnConstraints percentWidth="55.0" />
+                            </columnConstraints>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnSpan="2">
+                                    <children>
+                                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Title:" />
+                                        <Label fx:id="titleLabel" style="-fx-font-size: 15;" />
+                                        <TextField fx:id="titleField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Artist:" />
+                                        <Label fx:id="artistLabel" style="-fx-font-size: 15;" />
+                                        <TextField fx:id="artistField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                                    <children>
+                                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" />
+                                        <Label fx:id="totalLengthLabel" style="-fx-font-size: 15;" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.rowIndex="3">
+                                    <children>
+                                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" />
+                                        <Label fx:id="typeLabel" style="-fx-font-size: 15;" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                    <children>
+                                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Date of Release:" />
+                                        <Label fx:id="releaseDateLabel" style="-fx-font-size: 15;" />
+                                        <TextField fx:id="releaseDateField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                        <StackPane maxHeight="150.0" maxWidth="150.0" minHeight="150.0" minWidth="150.0" prefHeight="150.0" prefWidth="150.0" style="-fx-border-color: black; -fx-border-width: 3;">
+                            <children>
+                                <ImageView fx:id="coverImageView" fitHeight="144.0" fitWidth="144.0" pickOnBounds="true" preserveRatio="true" />
+                                <Label fx:id="coverPlaceholderLabel" maxWidth="120.0" style="-fx-text-fill: #b0b0b0; -fx-font-style: italic; -fx-font-size: 15;" text="Picture for music piece" textAlignment="CENTER" wrapText="true" />
+                            </children>
+                        </StackPane>
+                    </children>
+                </HBox>
+
+                <!-- Song list (unchanged) -->
+                <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Songs:" />
+                <TableView fx:id="songTable" prefHeight="220.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="songTitleColumn" prefWidth="300.0" text="Title" />
+                        <TableColumn fx:id="songLengthColumn" prefWidth="150.0" text="Length" />
+                        <TableColumn fx:id="songArtistColumn" prefWidth="200.0" text="Artist" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+                <!-- Bottom fields -->
+                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                    <children>
+                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Genre:" />
+                        <Label fx:id="genreLabel" style="-fx-font-size: 15;" />
+                        <TextField fx:id="genreField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                    <children>
+                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Location of Creation:" />
+                        <Label fx:id="locationLabel" style="-fx-font-size: 15;" />
+                        <TextField fx:id="locationField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                    <children>
+                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Specifics:" />
+                        <Label fx:id="specificsLabel" maxWidth="1.7976931348623157E308" style="-fx-font-size: 15;" wrapText="true" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="specificsField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox fx:id="editButtonBar" alignment="CENTER" managed="false" spacing="20.0" visible="false" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="confirmButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onConfirmClicked" prefHeight="40.0" style="-fx-background-color: #22b14c; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="CONFIRM" HBox.hgrow="ALWAYS" />
+                <Button fx:id="cancelButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onCancelClicked" prefHeight="40.0" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="CANCEL" HBox.hgrow="ALWAYS" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

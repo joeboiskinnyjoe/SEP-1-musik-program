@@ -1,16 +1,19 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Music
 {
   private String title;
+  private Artist artist;
   private PhysicalLocation physicalLocation;
   private ArrayList<Song> songs;
 
   public Music(String title)
   {
     this.title = title;
+    this.artist = artist;
     this.songs = new ArrayList<>();
   }
 
@@ -29,19 +32,27 @@ public class Music
     songs.add(song);
   }
 
+  public Artist getArtist()
+  {
+    return artist;
+  }
   public String getType()
   {
     return getClass().getSimpleName();
   }
 
-  public Song getSong()
+  public Song getSong(int index)
   {
     if (songs.isEmpty())
     {
       throw new IllegalStateException("There are no songs");
     }
+    if (index > songs.size() || index<0)
+    {
+      throw new IllegalStateException("illegal index");
+    }
 
-    return songs.get(0);
+    return songs.get(index);
   }
 
   public ArrayList<Song> getSongs()
@@ -68,9 +79,30 @@ public class Music
   {
     this.title = title;
   }
+  public void setArtist(Artist artist)
+  {
+    this.artist = artist;
+  }
 
   @Override public String toString()
   {
     return super.toString();
+  }
+
+  @Override public boolean equals(Object obj)
+  {
+    if (this == obj)
+    {
+      return true;
+    }
+
+    if (obj == null || getClass() != obj.getClass())
+    {
+      return false;
+    }
+
+    Music other = (Music) obj;
+
+    return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
   }
 }

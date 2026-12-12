@@ -1,11 +1,7 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
@@ -20,7 +16,7 @@ public class AddMusicController extends Controller
   @FXML private TextField totalLengthField;
   @FXML private TextField typeField;
   @FXML private TextField releaseDateField;
-  @FXML private TextField genreField;
+  @FXML private TextField newSongGenreField;
   @FXML private TextField locationField;
   @FXML private TextArea specificsArea;
   @FXML private ImageView coverImageView;
@@ -29,6 +25,9 @@ public class AddMusicController extends Controller
   @FXML private TextField newSongTitleField;
   @FXML private TextField newSongLengthField;
   @FXML private TextField newSongArtistField;
+  @FXML private TableColumn<Song, String> songReleaseDateColumn;
+  @FXML private TextField newSongReleaseDateField;
+  @FXML private TextField tagField;
 
   private File chosenCover;
 
@@ -39,7 +38,7 @@ public class AddMusicController extends Controller
     totalLengthField.setText("");
     typeField.setText("");
     releaseDateField.setText("");
-    genreField.setText("");
+    newSongGenreField.setText("");
     locationField.setText("");
     specificsArea.setText("");
     newSongTitleField.setText("");
@@ -67,20 +66,52 @@ public class AddMusicController extends Controller
 
   @FXML private void onAddSongClicked()
   {
-    // TODO: valider feltet (mm:ss), opret en Song og læg den i songTable
-  }
-
-  @FXML private void onRemoveSongClicked()
-  {
-    // TODO: fjern den valgte række: songTable.getSelectionModel().getSelectedItem()
-  }
-
-  @FXML private void onSaveClicked()
-  {
     try
     {
-      // TODO: læs felterne, bed modellen om at oprette musikken
-      viewHandler.close(root);
+      String title = newSongTitleField.getText().trim();
+      String length = newSongLengthField.getText().trim();
+      String artist = newSongArtistField.getText().trim();
+
+
+      if (title.isEmpty() || length.isEmpty() || artist.isEmpty())
+      {
+        throw new IllegalArgumentException(
+            "All fields must be filled out");
+      }
+
+      if (!length.matches("\\d{2}:\\d{2}:\\d{2}"))
+      {
+        throw new IllegalArgumentException(
+            "Length must be in hh:mm:ss format");
+      }
+
+      String[] parts = length.split(":");
+
+      int hours = Integer.parseInt(parts[0]);
+      int minutes = Integer.parseInt(parts[1]);
+      int seconds = Integer.parseInt(parts[2]);
+
+      if (minutes > 59 || seconds > 59)
+      {
+        throw new IllegalArgumentException("Invalid song length");
+      }
+
+
+      model.Time songLength = new model.Time(seconds, minutes, hours);
+
+      model.Artist songArtist = new model.Artist(artist, 0, artist);
+
+      model.Date creationDate = new model.Date(11, 12, 2026);
+
+      model.Genre genre = new model.Genre("any genre");
+
+      Song song = new Song(title, songLength, songArtist, creationDate, genre);
+
+      songTable.getItems().add(song);
+
+      newSongTitleField.clear();
+      newSongLengthField.clear();
+      newSongArtistField.clear();
     }
     catch (IllegalArgumentException e)
     {
@@ -88,8 +119,54 @@ public class AddMusicController extends Controller
     }
   }
 
+  @FXML private void onRemoveSongClicked()
+  {
+    Song selectedSong = songTable.getSelectionModel().getSelectedItem();
+
+    if (selectedSong != null)
+    {
+      songTable.getItems().remove(selectedSong);
+    }
+    else
+    {
+      new Alert(Alert.AlertType.WARNING,
+          "Please select a song to remove").showAndWait();
+    }
+  }
+
+  @FXML private void onSaveClicked()
+  {
+    try
+    {
+      String title = titleField.getText().trim();
+
+      if (title.isEmpty())
+      {
+        throw new IllegalArgumentException("Title cannot be empty");
+      }
+
+      model.Music music = new model.Music(title);
+
+      for (Song song : songTable.getItems())
+      {
+        music.addSong(song);
+      }
+
+      model.addMusic(music);
+
+      viewHandler.close(root);
+    }
+    catch (IllegalArgumentException e)
+    {
+      new Alert(Alert.AlertType.ERROR, e.getMessage())
+          .showAndWait();
+    }
+  }
+
   @FXML private void onCancelClicked()
   {
     viewHandler.close(root);
   }
+
+
 }

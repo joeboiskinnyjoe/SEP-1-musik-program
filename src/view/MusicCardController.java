@@ -18,8 +18,9 @@ public class MusicCardController
   {
     this.music = music;
     titleLabel.setText(music.getTitle());
+    artistLabel.setText(String.valueOf(music.getArtist()));
     typeLabel.setText(music.getType());
-    // TODO: artistLabel og releaseDateLabel
+    releaseDateLabel.setText(String.valueOf(music.getSong(0)));
   }
 
   public Music getMusic()

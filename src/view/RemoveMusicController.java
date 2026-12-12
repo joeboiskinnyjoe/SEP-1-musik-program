@@ -77,7 +77,13 @@ public class RemoveMusicController extends Controller
     }
     if (confirmed)
     {
-      // TODO: album != null: fjern selectedMusic fra albummet via modellen
+      for(Music music : selectedMusic)
+      {
+        if(album != null)
+        {
+          musicList.remove(music);
+        }
+      }
       //       album == null: slet selectedMusic fra programmet via modellen
       viewHandler.close(root);
     }

@@ -1,11 +1,13 @@
 package view;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-
-import java.util.List;
+import model.Music;
+import model.MusicList;
 
 public class MainViewController extends Controller
 {
@@ -14,11 +16,16 @@ public class MainViewController extends Controller
   @FXML private VBox searchResultsContainer;
   @FXML private VBox albumListContainer;
   @FXML private VBox musicListContainer;
+  @FXML private Button removeAlbumButton;
+
+  private boolean removeAlbumMode;
 
   @Override public void reset()
   {
     searchField.setText("");
     showSearchResults(false);
+    removeAlbumMode = false;
+    removeAlbumButton.setText("Remove Album -");
     updateAlbumList();
     updateMusicList();
   }
@@ -26,17 +33,45 @@ public class MainViewController extends Controller
   private void updateAlbumList()
   {
     albumListContainer.getChildren().clear();
-    // TODO: hent albums fra modellen og lav et kort til hvert album:
-    //   Region card = viewHandler.createAlbumCard(album);
-    //   card.setOnMouseClicked(e -> viewHandler.openAlbumDetail(album));
-    //   albumListContainer.getChildren().add(card);
+    for (MusicList album : model.getAllAlbums())
+    {
+      Region card = viewHandler.createAlbumCard(album);
+      if (removeAlbumMode)
+      {
+        card.getStyleClass().add("album-card-remove-selected");   // red border
+      }
+      card.setOnMouseClicked(e ->
+      {
+        if (removeAlbumMode)
+        {
+          if (viewHandler.openDeleteWarning())
+          {
+            model.removeAlbum(album);
+          }
+        }
+        else
+        {
+          viewHandler.openAlbumDetail(album);
+        }
+        reset();
+      });
+      albumListContainer.getChildren().add(card);
+    }
   }
 
   private void updateMusicList()
   {
     musicListContainer.getChildren().clear();
-    // TODO: samme princip som ovenfor med viewHandler.createMusicCard(music)
-    //   og viewHandler.openMusicDetail(music)
+    for (Music music : model.getAllMusic())
+    {
+      Region card = viewHandler.createMusicCard(music);
+      card.setOnMouseClicked(e ->
+      {
+        viewHandler.openMusicDetail(music);
+        reset();
+      });
+      musicListContainer.getChildren().add(card);
+    }
   }
 
   private void showSearchResults(boolean show)
@@ -54,7 +89,16 @@ public class MainViewController extends Controller
       showSearchResults(false);
       return;
     }
-    // TODO: bed modellen om at søge og lav kort til resultaterne
+    for (Music music : model.searchMusic(text))
+    {
+      Region card = viewHandler.createMusicCard(music);
+      card.setOnMouseClicked(e ->
+      {
+        viewHandler.openMusicDetail(music);
+        reset();
+      });
+      searchResultsContainer.getChildren().add(card);
+    }
     showSearchResults(true);
   }
 
@@ -64,10 +108,12 @@ public class MainViewController extends Controller
     reset();
   }
 
+  // Slår "fjern album"-tilstand til/fra: i den tilstand sletter et klik på et album det
   @FXML private void onRemoveAlbumClicked()
   {
-    // TODO: hvilket album skal fjernes? Brug viewHandler.openDeleteWarning()
-    reset();
+    removeAlbumMode = !removeAlbumMode;
+    removeAlbumButton.setText(removeAlbumMode ? "Cancel" : "Remove Album -");
+    updateAlbumList();
   }
 
   @FXML private void onAddMusicClicked()
@@ -78,8 +124,7 @@ public class MainViewController extends Controller
 
   @FXML private void onRemoveMusicClicked()
   {
-    // TODO: hent al musik fra modellen i stedet for den tomme liste
-    viewHandler.openDeleteMusic(List.of());
+    viewHandler.openDeleteMusic(model.getAllMusic());
     reset();
   }
 }

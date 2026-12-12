@@ -165,6 +165,18 @@ public class MusicList
     this.music = music;
   }
 
+  public void removeMusic(Music musicPiece)
+  {
+    for(int i = 0; i<music.size();i++)
+    {
+      if(music.get(i).equals(musicPiece))
+      {
+        music.remove(i);
+        return;
+      }
+    }
+  }
+
   @Override public String toString()
   {
     return super.toString();
