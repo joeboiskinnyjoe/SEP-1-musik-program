@@ -6,7 +6,6 @@ import java.util.Objects;
 public class Music
 {
   private String title;
-  private Artist artist;
   private PhysicalLocation physicalLocation;
   private ArrayList<Song> songs;
   private Date releaseDate;
@@ -32,11 +31,6 @@ public class Music
     }
 
     songs.add(song);
-  }
-
-  public Artist getArtist()
-  {
-    return artist;
   }
 
   public String getType()
@@ -81,11 +75,6 @@ public class Music
   public void setTitle(String title)
   {
     this.title = title;
-  }
-
-  public void setArtist(Artist artist)
-  {
-    this.artist = artist;
   }
 
   public Date getMusicReleaseDate()
