@@ -9,12 +9,15 @@ public class Music
   private Artist artist;
   private PhysicalLocation physicalLocation;
   private ArrayList<Song> songs;
+  private Date releaseDate;
+  private ArrayList<Tag> tags;
 
   public Music(String title)
   {
     this.title = title;
     this.artist = artist;
     this.songs = new ArrayList<>();
+    this.tags = new ArrayList<>();
   }
 
   public String getTitle()
@@ -47,7 +50,7 @@ public class Music
     {
       throw new IllegalStateException("There are no songs");
     }
-    if (index > songs.size() || index<0)
+    if (index >= songs.size() || index<0)
     {
       throw new IllegalStateException("illegal index");
     }
@@ -84,9 +87,61 @@ public class Music
     this.artist = artist;
   }
 
+  private Date releaseDate;
+
+  public Date getMusicReleaseDate()
+  {
+    return releaseDate;
+  }
+
+  public void setMusicReleaseDate(Date releaseDate)
+  {
+    this.releaseDate = releaseDate;
+  }
+
+  private ArrayList<Tag> tags;
+
+  public void addTag(Tag tag)
+  {
+    if (tag == null)
+    {
+      throw new IllegalArgumentException("Tag cannot be null");
+    }
+
+    if (!tags.contains(tag))
+    {
+      tags.add(tag);
+    }
+  }
+
+  public void removeTag(Tag tag)
+  {
+    tags.remove(tag);
+  }
+
+  public boolean hasTag(Tag tag)
+  {
+    return tags.contains(tag);
+  }
+
+  public ArrayList<Tag> getTags()
+  {
+    return new ArrayList<>(tags);
+  }
+
+  public int getTotalTime()
+  {
+    int total = 0;
+    for (Song song : songs)
+    {
+      total += song.getLength().getTotalTime();
+    }
+    return total;
+  }
+
   @Override public String toString()
   {
-    return super.toString();
+    return title;
   }
 
   @Override public boolean equals(Object obj)
@@ -104,5 +159,9 @@ public class Music
     Music other = (Music) obj;
 
     return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
+  }
+  @Override public int hashCode()
+  {
+    return Objects.hash(title);
   }
 }
