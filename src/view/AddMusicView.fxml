@@ -29,7 +29,7 @@
                                 <TextField fx:id="artistField" promptText="Artist" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" GridPane.rowIndex="2" />
-                                <TextField fx:id="totalLengthField" promptText="mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="totalLengthField" promptText="hh:mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" GridPane.rowIndex="3" />
                                 <TextField fx:id="typeField" promptText="Type" GridPane.columnIndex="1" GridPane.rowIndex="3" />
