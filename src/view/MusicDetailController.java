@@ -1,6 +1,7 @@
 package view;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -86,8 +87,14 @@ public class MusicDetailController extends Controller
 
   @FXML private void onConfirmClicked()
   {
-    // TODO: valider felterne, bed modellen om at opdatere musikken
-    // Ved fejl: vis en Alert og bliv i redigeringstilstand
+    String title = titleField.getText().trim();
+    if (title.isEmpty())
+    {
+      new Alert(Alert.AlertType.INFORMATION,
+          "Music must have a titel.").showAndWait();
+      return;
+    }
+    music.setTitle(title);
     reset();
   }
 
