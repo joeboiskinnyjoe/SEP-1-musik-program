@@ -16,6 +16,8 @@ import javafx.scene.layout.VBox;
 import model.Vinyl;
 import model.CD;
 import model.CassetteTape;
+import javafx.scene.image.Image;
+import java.io.File;
 
 public class MusicDetailController extends Controller
 {
@@ -110,6 +112,17 @@ public class MusicDetailController extends Controller
     else
     {
       releaseDateLabel.setText("-");
+    }
+    if (music.getCoverPath() != null)
+    {
+      coverImageView.setImage(
+              new Image(new File(music.getCoverPath()).toURI().toString()));
+      coverPlaceholderLabel.setVisible(false);
+    }
+    else
+    {
+      coverImageView.setImage(null);
+      coverPlaceholderLabel.setVisible(true);
     }
     songTable.setItems(
         FXCollections.observableArrayList(music.getSongs())
