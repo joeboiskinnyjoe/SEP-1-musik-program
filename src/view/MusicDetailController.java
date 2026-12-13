@@ -103,6 +103,16 @@ public class MusicDetailController extends Controller
     typeLabel.setText(
         music.getClass().getSimpleName());
 
+    // Tag
+    if (music.getTag() != null)
+    {
+      tagLabel.setText(music.getTag().getTag());
+    }
+    else
+    {
+      tagLabel.setText("-");
+    }
+
     // Release Date
     if (music.getMusicReleaseDate() != null)
     {
@@ -192,6 +202,11 @@ public class MusicDetailController extends Controller
   {
     setEditMode(true);
 
+    if (music.getTag() == null)
+    {
+      tagField.clear();
+    }
+
     if (music.getMusicReleaseDate() != null)
     {
       model.Date date = music.getMusicReleaseDate();
@@ -208,6 +223,7 @@ public class MusicDetailController extends Controller
       releaseDateField.clear();
     }
   }
+
 
   @FXML
   private void onConfirmClicked()
@@ -295,6 +311,31 @@ public class MusicDetailController extends Controller
             new model.Date(day, month, year);
 
         music.setMusicReleaseDate(newReleaseDate);
+      }
+
+      String artistName = artistField.getText().trim();
+
+      if (artistName.isEmpty())
+      {
+        throw new IllegalArgumentException(
+            "Artist cannot be empty.");
+      }
+
+      model.Artist artist =
+          new model.Artist(artistName, 0, artistName);
+
+      music.setMusicComposer(artist);
+
+      String tagName = tagField.getText().trim();
+
+      if (!tagName.isEmpty())
+      {
+        model.Tag tag = new model.Tag(tagName);
+        music.setTag(tag);
+      }
+      else
+      {
+        music.removeTag();
       }
 
       music.setTitle(title);

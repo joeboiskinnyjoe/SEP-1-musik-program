@@ -265,6 +265,36 @@ public class AddMusicController extends Controller
         music.addSong(song);
       }
 
+      String tagName = tagField.getText().trim();
+
+      if (!tagName.isEmpty())
+      {
+        model.Tag tag = new model.Tag(tagName);
+        music.setTag(tag);
+      }
+
+      // Specifics
+      String specifics = specificsArea.getText().trim();
+      music.setSpecifics(specifics);
+
+      // Location of Creation
+      String country = locationField.getText().trim();
+
+      if (!country.isEmpty())
+      {
+        model.Location location =
+            new model.Location(country, "");
+
+        music.setCreationLocation(location);
+      }
+
+      // Cover Picture
+      if (chosenCover != null)
+      {
+        music.setCoverImagePath(chosenCover.getAbsolutePath());
+      }
+
+
       model.addMusic(music);
 
       viewHandler.close(root);
