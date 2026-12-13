@@ -265,6 +265,14 @@ public class AddMusicController extends Controller
         music.addSong(song);
       }
 
+      String tagName = tagField.getText().trim();
+
+      if (!tagName.isEmpty())
+      {
+        model.Tag tag = new model.Tag(tagName);
+        music.setTag(tag);
+      }
+
       model.addMusic(music);
 
       viewHandler.close(root);
