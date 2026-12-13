@@ -47,7 +47,7 @@ public class AddMusicController extends Controller
   {
     titleField.setText("");
     artistField.setText("");
-    totalLengthField.setText("");
+    totalLengthField.setText("00:00:00");
     typeComboBox.getSelectionModel().clearSelection();
     releaseDateField.setText("");
     newSongGenreField.setText("");
@@ -126,6 +126,7 @@ public class AddMusicController extends Controller
       Song song = new Song(title, songLength, songArtist, creationDate, genre);
 
       songTable.getItems().add(song);
+      updateTotalLength();
 
       newSongTitleField.clear();
       newSongLengthField.clear();
@@ -146,6 +147,8 @@ public class AddMusicController extends Controller
     if (selectedSong != null)
     {
       songTable.getItems().remove(selectedSong);
+
+      updateTotalLength();
     }
     else
     {
@@ -330,6 +333,29 @@ public class AddMusicController extends Controller
       extraField2.setVisible(false);
       extraField2.setManaged(false);
     }
+  }
+
+  private void updateTotalLength()
+  {
+    int totalSeconds = 0;
+
+    for (Song song : songTable.getItems())
+    {
+      totalSeconds += song.getLength().getTotalTime();
+    }
+
+    int hours = totalSeconds / 3600;
+    int minutes = (totalSeconds % 3600) / 60;
+    int seconds = totalSeconds % 60;
+
+    String formattedTime = String.format(
+        "%02d:%02d:%02d",
+        hours,
+        minutes,
+        seconds
+    );
+
+    totalLengthField.setText(formattedTime);
   }
 
 
