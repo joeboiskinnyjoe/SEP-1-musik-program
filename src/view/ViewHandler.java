@@ -200,12 +200,30 @@ public class ViewHandler
     popup.setTitle(titleOf(root));
     popup.setScene(new Scene(root));
     openPopups.push(popup);
-    popup.showAndWait();     // venter her, til vinduet lukkes
-    openPopups.pop();
+    try
+    {
+      popup.showAndWait();
+    }
+    finally
+    {
+      openPopups.pop();
+
+      if (mainViewController != null)
+      {
+        mainViewController.reset();
+      }
+    }
   }
 
   private String titleOf(Region root)
   {
     return root.getUserData() == null ? "" : root.getUserData().toString();
+  }
+  public void refreshMainView()
+  {
+    if (mainViewController != null)
+    {
+      mainViewController.reset();
+    }
   }
 }

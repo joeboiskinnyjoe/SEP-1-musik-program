@@ -9,7 +9,7 @@ public class MusicList
   private Tag tag;
   private String info;
   private String description = "";
-  private String coverPath;
+  private String coverImagePath;
 
   public MusicList(String listTitle)
   {
@@ -17,7 +17,6 @@ public class MusicList
     this.music = new ArrayList<>();
     this.info = "";
   }
-
   public String getListTitle()
   {
     return listTitle;
@@ -29,10 +28,8 @@ public class MusicList
     {
       throw new IllegalArgumentException("Music cannot be null");
     }
-
     music.add(newMusic);
   }
-
   public ArrayList<Music> getMusic()
   {
     return music;
@@ -52,7 +49,6 @@ public class MusicList
 
     return result;
   }
-
   public ArrayList<Music> getMusicByArtist(Artist artist)
   {
     ArrayList<Music> result = new ArrayList<>();
@@ -72,7 +68,6 @@ public class MusicList
 
     return result;
   }
-
   public ArrayList<Music> getMusicByGenre(Genre genre)
   {
     ArrayList<Music> result = new ArrayList<>();
@@ -92,7 +87,6 @@ public class MusicList
 
     return result;
   }
-
   public ArrayList<Music> getMusicByDate(Date date)
   {
     ArrayList<Music> result = new ArrayList<>();
@@ -116,7 +110,6 @@ public class MusicList
 
     return result;
   }
-
   public ArrayList<Music> getMusicByTime(int time)
   {
     ArrayList<Music> result = new ArrayList<>();
@@ -154,7 +147,6 @@ public class MusicList
 
     return result;
   }
-
   public ArrayList<Music> getMusicByMusicComposer(String musicComposer)
   {
     ArrayList<Music> result = new ArrayList<>();
@@ -170,22 +162,18 @@ public class MusicList
 
     return result;
   }
-
   public Music getMusicByIndex(int index)
   {
     return music.get(index);
   }
-
   public void setListTitle(String listTitle)
   {
     this.listTitle = listTitle;
   }
-
   public void setMusic(ArrayList<Music> music)
   {
     this.music = music;
   }
-
   public void removeMusic(Music musicPiece)
   {
     for(int i = 0; i<music.size();i++)
@@ -197,23 +185,18 @@ public class MusicList
       }
     }
   }
-
   public Tag getTag()
   {
     return tag;
   }
-
   public void setTag(Tag tag)
   {
     this.tag = tag;
   }
-
   @Override public String toString()
   {
     return super.toString();
   }
-
-
   public String getDescription()
   {
     return description;
@@ -224,13 +207,13 @@ public class MusicList
     this.description = description;
   }
 
-  public String getCoverPath()
+  public String getCoverImagePath()
   {
-    return coverPath;
+    return coverImagePath;
   }
 
-  public void setCoverPath(String coverPath)
+  public void setCoverImagePath(String coverPath)
   {
-    this.coverPath = coverPath;
+    this.coverImagePath = coverPath;
   }
 }

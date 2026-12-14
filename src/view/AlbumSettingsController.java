@@ -27,12 +27,15 @@ public class AlbumSettingsController extends Controller
   {
     this.album = album;
     reset();
+    String description = albumDescriptionArea.getText().trim();
+
+    album.setDescription(description);
   }
 
   @Override public void reset()
   {
     albumNameField.setText("");
-    albumDescriptionArea.setText("");
+    albumDescriptionArea.setText(album.getDescription());
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
     chosenCover = null;
@@ -41,9 +44,9 @@ public class AlbumSettingsController extends Controller
       albumNameField.setText(album.getListTitle());
       albumDescriptionArea.setText(album.getDescription());
 
-      if (album.getCoverPath() != null)
+      if (album.getCoverImagePath() != null)
       {
-        showCover(new File(album.getCoverPath()));
+        showCover(new File(album.getCoverImagePath()));
       }
     }
   }
@@ -70,6 +73,7 @@ public class AlbumSettingsController extends Controller
       return;
     }
     viewHandler.openAddMusicToAlbum(album);
+    viewHandler.refreshMainView();
   }
 
   @FXML private void onRemoveMusicClicked()
@@ -80,6 +84,7 @@ public class AlbumSettingsController extends Controller
       return;
     }
     viewHandler.openRemoveMusicFromAlbum(album, List.copyOf(album.getMusic()));
+    viewHandler.refreshMainView();
   }
 
   @FXML private void onConfirmClicked()
@@ -116,7 +121,7 @@ public class AlbumSettingsController extends Controller
 
     if (chosenCover != null)
     {
-      album.setCoverPath(chosenCover.getAbsolutePath());
+      album.setCoverImagePath(chosenCover.getAbsolutePath());
     }
 
     viewHandler.close(root);
@@ -149,7 +154,7 @@ public class AlbumSettingsController extends Controller
   private void showCover(File file)
   {
     coverImageView.setImage(new Image(file.toURI().toString()));
-    coverPlaceholderLabel.setVisible(false);
+    coverPlaceholderLabel.setVisible(true);
   }
   private void showMessage(String text)
   {

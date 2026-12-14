@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import model.Music;
 import model.MusicList;
 import model.Song;
+import javafx.scene.image.Image;
+import java.io.File;
 
 public class AlbumDetailController extends Controller
 {
@@ -28,6 +30,20 @@ public class AlbumDetailController extends Controller
   {
     this.album = album;
     reset();
+    String coverPath = album.getCoverImagePath();
+
+    if (coverPath != null && !coverPath.isBlank())
+    {
+      File file = new File(coverPath);
+
+      if (file.isFile())
+      {
+        coverImageView.setImage(
+            new Image(file.toURI().toString()));
+
+        coverPlaceholderLabel.setVisible(false);
+      }
+    }
   }
 
   @Override public void reset()
@@ -60,11 +76,51 @@ public class AlbumDetailController extends Controller
     artistLabel.setText(String.join(", ", artists));
     totalLengthLabel.setText(formatLength(totalTime));
 
-    releaseDateLabel.setText("Ukendt");
+    releaseDateLabel.setText(getAlbumReleaseDate());
     descriptionArea.setText("");
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
   }
+  private String getAlbumReleaseDate()
+  {
+    if (album == null || album.getMusic().isEmpty())
+    {
+      return "Ukendt";
+    }
+
+    java.time.LocalDate earliestDate = null;
+
+    for (Music music : album.getMusic())
+    {
+      if (music.getMusicReleaseDate() != null)
+      {
+        model.Date date = music.getMusicReleaseDate();
+
+        java.time.LocalDate releaseDate =
+            java.time.LocalDate.of(
+                date.getYear(),
+                date.getMonth(),
+                date.getDay()
+            );
+
+        if (earliestDate == null ||
+            releaseDate.isBefore(earliestDate))
+        {
+          earliestDate = releaseDate;
+        }
+      }
+    }
+
+    if (earliestDate == null)
+    {
+      return "Ukendt";
+    }
+
+    return earliestDate.format(
+        java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+    );
+  }
+
 
   private String formatLength(int totalSeconds)
   {
@@ -81,6 +137,10 @@ public class AlbumDetailController extends Controller
 
   @FXML private void onSettingsClicked()
   {
+    if (album == null)
+    {
+      return;
+    }
     viewHandler.openAlbumSettings(album);
     reset();
   }

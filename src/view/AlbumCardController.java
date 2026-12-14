@@ -3,9 +3,12 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import model.Date;
 import model.Music;
 import model.MusicList;
 import model.Song;
+import javafx.scene.image.Image;
+import java.io.File;
 
 import java.util.ArrayList;
 
@@ -40,13 +43,66 @@ public class AlbumCardController
         }
       }
     }
+    String coverPath = album.getCoverImagePath();
 
-    titleLabel.setText("Album Title: " + album.getListTitle());
-    artistLabel.setText("Artist: " + String.join(", ", artists));
-    totalLengthLabel.setText("Total Length: " + formatLength(totalTime));
-    releaseDateLabel.setText("Release Date: Ukendt");
+    if (coverPath != null && !coverPath.isBlank())
+    {
+      File file = new File(coverPath);
+
+      if (file.isFile())
+      {
+        coverImageView.setImage(
+            new Image(file.toURI().toString()));
+
+        coverPlaceholderLabel.setVisible(false);
+      }
+    }
+    titleLabel.setText(album.getListTitle());
+    artistLabel.setText(String.join(", ", artists));
+    totalLengthLabel.setText(formatLength(totalTime));
+    releaseDateLabel.setText(getAlbumReleaseDate());
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
+  }
+  private String getAlbumReleaseDate()
+  {
+    if (album == null || album.getMusic().isEmpty())
+    {
+      return "Ukendt";
+    }
+
+    java.time.LocalDate earliestDate = null;
+
+    for (Music music : album.getMusic())
+    {
+      if (music.getMusicReleaseDate() != null)
+      {
+        model.Date date = music.getMusicReleaseDate();
+
+        java.time.LocalDate releaseDate =
+            java.time.LocalDate.of(
+                date.getYear(),
+                date.getMonth(),
+                date.getDay()
+            );
+
+        if (earliestDate == null ||
+            releaseDate.isBefore(earliestDate))
+        {
+          earliestDate = releaseDate;
+        }
+      }
+    }
+
+    if (earliestDate == null)
+    {
+      return "Ukendt";
+    }
+
+    return earliestDate.format(
+        java.time.format.DateTimeFormatter.ofPattern(
+            "dd/MM/yyyy")
+    );
   }
 
   public MusicList getAlbum()
