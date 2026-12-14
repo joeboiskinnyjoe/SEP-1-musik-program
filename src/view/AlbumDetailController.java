@@ -73,6 +73,15 @@ public class AlbumDetailController extends Controller
 
       musicListContainer.getChildren().add(viewHandler.createMusicCard(music));
     }
+    if (album.getDescription() != null &&
+        !album.getDescription().isBlank())
+    {
+      descriptionArea.setText(album.getDescription());
+    }
+    else
+    {
+      descriptionArea.setText("-");
+    }
     artistLabel.setText(String.join(", ", artists));
     totalLengthLabel.setText(formatLength(totalTime));
 
