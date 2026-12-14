@@ -8,6 +8,8 @@ public class MusicList
   private ArrayList<Music> music;
   private Tag tag;
   private String info;
+  private String description = "";
+  private String coverPath;
 
   public MusicList(String listTitle)
   {
@@ -209,5 +211,26 @@ public class MusicList
   @Override public String toString()
   {
     return super.toString();
+  }
+
+
+  public String getDescription()
+  {
+    return description;
+  }
+
+  public void setDescription(String description)
+  {
+    this.description = description;
+  }
+
+  public String getCoverPath()
+  {
+    return coverPath;
+  }
+
+  public void setCoverPath(String coverPath)
+  {
+    this.coverPath = coverPath;
   }
 }

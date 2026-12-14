@@ -54,12 +54,14 @@
                                     <children>
                                         <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" />
                                         <Label fx:id="totalLengthLabel" style="-fx-font-size: 15;" />
+                                        <TextField fx:id="totalLengthField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>
                                 <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.rowIndex="3">
                                     <children>
                                         <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" />
                                         <Label fx:id="typeLabel" style="-fx-font-size: 15;" />
+                                        <TextField fx:id="typeField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>
                                 <HBox alignment="CENTER_LEFT" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
@@ -90,9 +92,15 @@
                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Songs:" />
                 <TableView fx:id="songTable" prefHeight="220.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="songTitleColumn" prefWidth="300.0" text="Title" />
-                        <TableColumn fx:id="songLengthColumn" prefWidth="150.0" text="Length" />
-                        <TableColumn fx:id="songArtistColumn" prefWidth="200.0" text="Artist" />
+                        <TableColumn fx:id="songTitleColumn" prefWidth="180.0" text="Title" />
+
+                        <TableColumn fx:id="songLengthColumn" prefWidth="80.0" text="Length" />
+
+                        <TableColumn fx:id="songArtistColumn" prefWidth="180.0" text="Artist" />
+
+                        <TableColumn fx:id="songGenreColumn" prefWidth="100.0" text="Genre" />
+
+                        <TableColumn fx:id="songReleaseDateColumn" prefWidth="120.0" text="Release Date" />
                     </columns>
                     <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -102,9 +110,15 @@
                 <!-- Bottom fields -->
                 <HBox alignment="CENTER_LEFT" spacing="5.0">
                     <children>
-                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Genre:" />
-                        <Label fx:id="genreLabel" style="-fx-font-size: 15;" />
-                        <TextField fx:id="genreField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Tag:" />
+                        <Label fx:id="tagLabel" style="-fx-font-size: 15;" />
+
+                        <TextField fx:id="tagField"
+                                   managed="false"
+                                   minWidth="0.0"
+                                   style="-fx-font-size: 15;"
+                                   visible="false"
+                                   HBox.hgrow="ALWAYS" />
                     </children>
                 </HBox>
                 <HBox alignment="CENTER_LEFT" spacing="5.0">
@@ -114,12 +128,71 @@
                         <TextField fx:id="locationField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
                     </children>
                 </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                <HBox alignment="TOP_LEFT" spacing="15.0">
+
                     <children>
-                        <Label minWidth="-Infinity" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Specifics:" />
-                        <Label fx:id="specificsLabel" maxWidth="1.7976931348623157E308" style="-fx-font-size: 15;" wrapText="true" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="specificsField" managed="false" minWidth="0.0" style="-fx-font-size: 15;" visible="false" HBox.hgrow="ALWAYS" />
+
+                        <!-- Specifics section -->
+                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+
+                            <children>
+
+                                <Label style="-fx-font-weight: bold; -fx-font-size: 15;"
+                                       text="Specifics:" />
+
+                                <Label fx:id="specificsLabel"
+                                       style="-fx-font-size: 15;"
+                                       wrapText="true"
+                                       maxWidth="1.7976931348623157E308" />
+
+                                <TextField fx:id="specificsField"
+                                           managed="false"
+                                           visible="false"
+                                           promptText="Specifics" />
+
+                            </children>
+
+                        </VBox>
+
+                        <!-- Type-specific section -->
+                        <VBox fx:id="typeSpecificFields"
+                              spacing="8.0"
+                              prefWidth="250.0"
+                              visible="false"
+                              managed="false">
+
+                            <children>
+
+                                <!-- Extra field 1 -->
+                                <Label fx:id="extraField1Label"
+                                       style="-fx-font-weight: bold; -fx-font-size: 15;"
+                                       text="Extra Field 1:" />
+
+                                <Label fx:id="extraField1Value"
+                                       style="-fx-font-size: 15;" />
+
+                                <TextField fx:id="extraField1"
+                                           visible="false"
+                                           managed="false" />
+
+                                <!-- Extra field 2 -->
+                                <Label fx:id="extraField2Label"
+                                       style="-fx-font-weight: bold; -fx-font-size: 15;"
+                                       text="Extra Field 2:" />
+
+                                <Label fx:id="extraField2Value"
+                                       style="-fx-font-size: 15;" />
+
+                                <TextField fx:id="extraField2"
+                                           visible="false"
+                                           managed="false" />
+
+                            </children>
+
+                        </VBox>
+
                     </children>
+
                 </HBox>
 
             </children>

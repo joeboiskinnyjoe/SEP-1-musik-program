@@ -47,7 +47,7 @@ public class AddMusicController extends Controller
   {
     titleField.setText("");
     artistField.setText("");
-    totalLengthField.setText("");
+    totalLengthField.setText("00:00:00");
     typeComboBox.getSelectionModel().clearSelection();
     releaseDateField.setText("");
     newSongGenreField.setText("");
@@ -126,6 +126,7 @@ public class AddMusicController extends Controller
       Song song = new Song(title, songLength, songArtist, creationDate, genre);
 
       songTable.getItems().add(song);
+      updateTotalLength();
 
       newSongTitleField.clear();
       newSongLengthField.clear();
@@ -146,6 +147,8 @@ public class AddMusicController extends Controller
     if (selectedSong != null)
     {
       songTable.getItems().remove(selectedSong);
+
+      updateTotalLength();
     }
     else
     {
@@ -262,6 +265,36 @@ public class AddMusicController extends Controller
         music.addSong(song);
       }
 
+      String tagName = tagField.getText().trim();
+
+      if (!tagName.isEmpty())
+      {
+        model.Tag tag = new model.Tag(tagName);
+        music.setTag(tag);
+      }
+
+      // Specifics
+      String specifics = specificsArea.getText().trim();
+      music.setSpecifics(specifics);
+
+      // Location of Creation
+      String country = locationField.getText().trim();
+
+      if (!country.isEmpty())
+      {
+        model.Location location =
+            new model.Location(country, "");
+
+        music.setCreationLocation(location);
+      }
+
+      // Cover Picture
+      if (chosenCover != null)
+      {
+        music.setCoverImagePath(chosenCover.getAbsolutePath());
+      }
+
+
       model.addMusic(music);
 
       viewHandler.close(root);
@@ -330,6 +363,29 @@ public class AddMusicController extends Controller
       extraField2.setVisible(false);
       extraField2.setManaged(false);
     }
+  }
+
+  private void updateTotalLength()
+  {
+    int totalSeconds = 0;
+
+    for (Song song : songTable.getItems())
+    {
+      totalSeconds += song.getLength().getTotalTime();
+    }
+
+    int hours = totalSeconds / 3600;
+    int minutes = (totalSeconds % 3600) / 60;
+    int seconds = totalSeconds % 60;
+
+    String formattedTime = String.format(
+        "%02d:%02d:%02d",
+        hours,
+        minutes,
+        seconds
+    );
+
+    totalLengthField.setText(formattedTime);
   }
 
 

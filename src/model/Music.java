@@ -11,11 +11,15 @@ public class Music
   private Date releaseDate;
   private Tag tag;
   private Artist musicComposer;
+  private Location creationLocation;
+  private String specifics;
+  private String coverImagePath;
 
   public Music(String title)
   {
     this.title = title;
     this.songs = new ArrayList<>();
+    this.specifics = "";
   }
 
   public String getTitle()
@@ -125,6 +129,48 @@ public class Music
   public void setMusicComposer(Artist musicComposer)
   {
     this.musicComposer = musicComposer;
+  }
+
+  private String coverPath;   // null = no cover chosen
+
+  public String getCoverPath()
+  {
+    return coverPath;
+  }
+
+  public void setCoverPath(String coverPath)
+  {
+    this.coverPath = coverPath;
+  }
+
+  public Location getCreationLocation()
+  {
+    return creationLocation;
+  }
+
+  public void setCreationLocation(Location creationLocation)
+  {
+    this.creationLocation = creationLocation;
+  }
+
+  public String getSpecifics()
+  {
+    return specifics;
+  }
+
+  public void setSpecifics(String specifics)
+  {
+    this.specifics = specifics;
+  }
+
+  public String getCoverImagePath()
+  {
+    return coverImagePath;
+  }
+
+  public void setCoverImagePath(String coverImagePath)
+  {
+    this.coverImagePath = coverImagePath;
   }
 
   @Override public String toString()

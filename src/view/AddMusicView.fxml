@@ -29,7 +29,11 @@
                                 <TextField fx:id="artistField" promptText="Artist" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Total Length:" GridPane.rowIndex="2" />
-                                <TextField fx:id="totalLengthField" promptText="hh:mm:ss" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="totalLengthField"
+                                           text="00:00:00"
+                                           editable="false"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="2" />
 
                                 <Label style="-fx-font-weight: bold; -fx-font-size: 15;" text="Type:" GridPane.rowIndex="3" />
                                 <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308" onAction="#onTypeChanged" promptText="Select music type" GridPane.columnIndex="1" GridPane.rowIndex="3" />

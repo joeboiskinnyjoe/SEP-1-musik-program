@@ -143,6 +143,12 @@ public class ViewHandler
       Region card = loader.load();
       MusicCardController controller = loader.getController();
       controller.setMusic(music);
+
+      card.setOnMouseClicked(event ->
+      {
+        openMusicDetail(music);
+      });
+
       return card;
     }
     catch (IOException e)
