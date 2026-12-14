@@ -41,7 +41,6 @@ public class AddMusicController extends Controller
   @FXML private TextField extraField1;
   @FXML private TextField extraField2;
 
-
   private File chosenCover;
 
   @Override public void reset()
@@ -71,7 +70,8 @@ public class AddMusicController extends Controller
   {
     FileChooser chooser = new FileChooser();
     chooser.getExtensionFilters().add(
-        new FileChooser.ExtensionFilter("Billeder", "*.png", "*.jpg", "*.jpeg"));
+        new FileChooser.ExtensionFilter("Billeder", "*.png", "*.jpg",
+            "*.jpeg"));
     File file = chooser.showOpenDialog(root.getScene().getWindow());
     if (file != null)
     {
@@ -89,17 +89,14 @@ public class AddMusicController extends Controller
       String length = newSongLengthField.getText().trim();
       String artist = newSongArtistField.getText().trim();
 
-
       if (title.isEmpty() || length.isEmpty() || artist.isEmpty())
       {
-        throw new IllegalArgumentException(
-            "All fields must be filled out");
+        throw new IllegalArgumentException("All fields must be filled out");
       }
 
       if (!length.matches("\\d{2}:\\d{2}:\\d{2}"))
       {
-        throw new IllegalArgumentException(
-            "Length must be in hh:mm:ss format");
+        throw new IllegalArgumentException("Length must be in hh:mm:ss format");
       }
 
       String[] parts = length.split(":");
@@ -112,7 +109,6 @@ public class AddMusicController extends Controller
       {
         throw new IllegalArgumentException("Invalid song length");
       }
-
 
       model.Time songLength = new model.Time(seconds, minutes, hours);
 
@@ -187,8 +183,7 @@ public class AddMusicController extends Controller
 
       if (selectedType == null)
       {
-        throw new IllegalArgumentException(
-            "Please select a music type");
+        throw new IllegalArgumentException("Please select a music type");
       }
 
       model.Music music;
@@ -200,8 +195,7 @@ public class AddMusicController extends Controller
 
         if (cdType.isEmpty() || authenticType.isEmpty())
         {
-          throw new IllegalArgumentException(
-              "Please fill out all CD fields");
+          throw new IllegalArgumentException("Please fill out all CD fields");
         }
 
         music = new model.CD(title, cdType, authenticType);
@@ -227,8 +221,7 @@ public class AddMusicController extends Controller
 
         if (tapeLengthText.isEmpty())
         {
-          throw new IllegalArgumentException(
-              "Please enter tape length");
+          throw new IllegalArgumentException("Please enter tape length");
         }
 
         int tapeLength = Integer.parseInt(tapeLengthText);
@@ -237,16 +230,14 @@ public class AddMusicController extends Controller
       }
       else
       {
-        throw new IllegalArgumentException(
-            "Invalid music type");
+        throw new IllegalArgumentException("Invalid music type");
       }
 
       String artistName = artistField.getText().trim();
 
       if (!artistName.isEmpty())
       {
-        model.Artist artist =
-            new model.Artist(artistName, 0, artistName);
+        model.Artist artist = new model.Artist(artistName, 0, artistName);
 
         music.setMusicComposer(artist);
       }
@@ -267,12 +258,11 @@ public class AddMusicController extends Controller
         int month = Integer.parseInt(parts[1]);
         int year = Integer.parseInt(parts[2]);
 
-        model.Date releaseDate =
-            new model.Date(day, month, year);
+        model.Date releaseDate = new model.Date(day, month, year);
 
         music.setMusicReleaseDate(releaseDate);
-        System.out.println("Release date after saving: "
-            + music.getMusicReleaseDate());
+        System.out.println(
+            "Release date after saving: " + music.getMusicReleaseDate());
       }
 
       for (Song song : songTable.getItems())
@@ -297,8 +287,7 @@ public class AddMusicController extends Controller
 
       if (!country.isEmpty())
       {
-        model.Location location =
-            new model.Location(country, "");
+        model.Location location = new model.Location(country, "");
 
         music.setCreationLocation(location);
       }
@@ -313,8 +302,7 @@ public class AddMusicController extends Controller
 
       if (!country.isEmpty())
       {
-        model.Location location =
-            new model.Location(country, "");
+        model.Location location = new model.Location(country, "");
 
         music.setCreationLocation(location);
       }
@@ -329,8 +317,7 @@ public class AddMusicController extends Controller
     }
     catch (IllegalArgumentException e)
     {
-      new Alert(Alert.AlertType.ERROR, e.getMessage())
-          .showAndWait();
+      new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
     }
   }
 
@@ -339,8 +326,7 @@ public class AddMusicController extends Controller
     viewHandler.close(root);
   }
 
-  @FXML
-  private void onTypeChanged()
+  @FXML private void onTypeChanged()
   {
     String selectedType = typeComboBox.getValue();
 
@@ -406,34 +392,63 @@ public class AddMusicController extends Controller
     int minutes = (totalSeconds % 3600) / 60;
     int seconds = totalSeconds % 60;
 
-    String formattedTime = String.format(
-        "%02d:%02d:%02d",
-        hours,
-        minutes,
-        seconds
-    );
+    String formattedTime = String.format("%02d:%02d:%02d", hours, minutes,
+        seconds);
 
     totalLengthField.setText(formattedTime);
   }
 
+  private void setupTimeFormatter(TextField field)
+  {
+    field.setTextFormatter(new TextFormatter<>(change -> {
+      String text = change.getControlNewText();
 
-  @FXML
-  public void initialize()
+      // Fjern kolon, så vi kun arbejder med tal
+      String digits = text.replace(":", "");
+
+      // Tillad kun tal og maksimalt 6 cifre
+      if (!digits.matches("\\d{0,6}"))
+      {
+        return null;
+      }
+
+      StringBuilder formatted = new StringBuilder();
+
+      for (int i = 0; i < digits.length(); i++)
+      {
+        if (i == 2 || i == 4)
+        {
+          formatted.append(":");
+        }
+
+        formatted.append(digits.charAt(i));
+      }
+
+      change.setRange(0, change.getControlText().length());
+      change.setText(formatted.toString());
+      change.setCaretPosition(formatted.length());
+      change.setAnchor(formatted.length());
+
+      return change;
+    }));
+  }
+
+  @FXML public void initialize()
   {
     typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
 
+    setupTimeFormatter(newSongLengthField);
+
+    typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
+
     songTitleColumn.setCellValueFactory(
-        cellData -> new SimpleStringProperty(
-            cellData.getValue().getName()));
-    songArtistColumn.setCellValueFactory(
-        cellData -> new SimpleStringProperty(
-            cellData.getValue().getArtist().getStageName()));
-    songLengthColumn.setCellValueFactory(
-        cellData -> new SimpleStringProperty(
-            cellData.getValue().getLength().toString()));
-    songGenreColumn.setCellValueFactory(
-        cellData -> new SimpleStringProperty(
-            cellData.getValue().getGenre().getGenreName()));
+        cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+    songArtistColumn.setCellValueFactory(cellData -> new SimpleStringProperty(
+        cellData.getValue().getArtist().getStageName()));
+    songLengthColumn.setCellValueFactory(cellData -> new SimpleStringProperty(
+        cellData.getValue().getLength().toString()));
+    songGenreColumn.setCellValueFactory(cellData -> new SimpleStringProperty(
+        cellData.getValue().getGenre().getGenreName()));
     songReleaseDateColumn.setCellValueFactory(
         cellData -> new SimpleStringProperty(
             cellData.getValue().getCreationDate().toString()));
