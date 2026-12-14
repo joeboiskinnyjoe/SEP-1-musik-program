@@ -57,7 +57,6 @@ public class AlbumDetailController extends Controller
 
       musicListContainer.getChildren().add(viewHandler.createMusicCard(music));
     }
-
     artistLabel.setText(String.join(", ", artists));
     totalLengthLabel.setText(formatLength(totalTime));
 

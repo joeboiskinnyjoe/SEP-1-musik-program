@@ -140,6 +140,24 @@ public class MusicDetailController extends Controller
     updateTypeSpecificFields();
 
     setEditMode(false);
+    if (music.getCreationLocation() != null)
+    {
+      locationLabel.setText(
+          music.getCreationLocation().getCountry());
+    }
+    else
+    {
+      locationLabel.setText("-");
+    }
+    if (music.getSpecifics() != null &&
+        !music.getSpecifics().isBlank())
+    {
+      specificsLabel.setText(music.getSpecifics());
+    }
+    else
+    {
+      specificsLabel.setText("-");
+    }
   }
 
   // Skifter mellem visning (labels) og redigering (tekstfelter)
