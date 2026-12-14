@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
+import model.Location;
 import model.Song;
 
 import java.io.File;
@@ -308,6 +309,19 @@ public class AddMusicController extends Controller
         music.setCoverImagePath(chosenCover.getAbsolutePath());
       }
 
+      country = locationField.getText().trim();
+
+      if (!country.isEmpty())
+      {
+        model.Location location =
+            new model.Location(country, "");
+
+        music.setCreationLocation(location);
+      }
+
+      specifics = specificsArea.getText().trim();
+
+      music.setSpecifics(specifics);
 
       model.addMusic(music);
 
