@@ -54,7 +54,7 @@ public class AlbumCardController
         coverImageView.setImage(
             new Image(file.toURI().toString()));
 
-        coverPlaceholderLabel.setVisible(false);
+        coverPlaceholderLabel.setVisible(true);
       }
     }
     titleLabel.setText(album.getListTitle());
@@ -63,6 +63,19 @@ public class AlbumCardController
     releaseDateLabel.setText(getAlbumReleaseDate());
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
+
+    if (coverPath != null && !coverPath.isBlank())
+    {
+      File coverFile = new File(coverPath);
+
+      if (coverFile.exists() && coverFile.isFile())
+      {
+        coverImageView.setImage(
+            new Image(coverFile.toURI().toString()));
+
+        coverPlaceholderLabel.setVisible(false);
+      }
+    }
   }
   private String getAlbumReleaseDate()
   {
