@@ -117,7 +117,21 @@ public class AddMusicController extends Controller
 
       model.Artist songArtist = new model.Artist(artist, 0, artist);
 
-      model.Date creationDate = new model.Date(11, 12, 2026);
+      String releaseDateText = newSongReleaseDateField.getText().trim();
+
+      if (!releaseDateText.matches("\\d{2}/\\d{2}/\\d{4}"))
+      {
+        throw new IllegalArgumentException(
+            "Song release date must be in DD/MM/YYYY format");
+      }
+
+      String[] dateParts = releaseDateText.split("/");
+
+      int day = Integer.parseInt(dateParts[0]);
+      int month = Integer.parseInt(dateParts[1]);
+      int year = Integer.parseInt(dateParts[2]);
+
+      model.Date creationDate = new model.Date(day, month, year);
 
       String genreName = newSongGenreField.getText().trim();
 
