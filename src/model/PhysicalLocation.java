@@ -5,7 +5,7 @@ public class PhysicalLocation
   private String sectionName;
   private int sectionPositionNumber;
 
-  public PhysicalLocation(String SectionName, int sectionPositionNumber)
+  public PhysicalLocation(String sectionName, int sectionPositionNumber)
   {
     this.sectionName = sectionName;
     if (sectionName == null || sectionName.isBlank())

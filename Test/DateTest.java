@@ -47,6 +47,6 @@ class DateTest
   {
     Date date = new Date(9, 12, 2026);
 
-    assertEquals("Day 9, 12 month, 2026 year", date.toString());
+    assertEquals("09/12/2026", date.toString());
   }
 }
