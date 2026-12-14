@@ -27,28 +27,42 @@ public class AlbumSettingsController extends Controller
   {
     this.album = album;
     reset();
-    String description = albumDescriptionArea.getText().trim();
-
-    album.setDescription(description);
   }
 
   @Override public void reset()
   {
-    albumNameField.setText("");
-    albumDescriptionArea.setText(album.getDescription());
-    coverImageView.setImage(null);
-    coverPlaceholderLabel.setVisible(true);
-    chosenCover = null;
     if (album != null)
     {
+      // Rediger eksisterende album
       albumNameField.setText(album.getListTitle());
-      albumDescriptionArea.setText(album.getDescription());
+
+      albumDescriptionArea.setText(
+          album.getDescription() == null
+              ? ""
+              : album.getDescription()
+      );
 
       if (album.getCoverImagePath() != null)
       {
         showCover(new File(album.getCoverImagePath()));
       }
+      else
+      {
+        coverImageView.setImage(null);
+        coverPlaceholderLabel.setVisible(true);
+      }
     }
+    else
+    {
+      // Opret nyt album
+      albumNameField.setText("");
+      albumDescriptionArea.setText("");
+
+      coverImageView.setImage(null);
+      coverPlaceholderLabel.setVisible(true);
+    }
+
+    chosenCover = null;
   }
 
   @FXML private void onChooseCoverClicked()
