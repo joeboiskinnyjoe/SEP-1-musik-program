@@ -12,6 +12,10 @@ public class MusicModelManagerImpl implements MusicModelManager
   private MusicList musicList;
   private List<MusicList> albums = new ArrayList<>();
   private MusicHandlerPersistence persistence;
+  private void saveData()
+  {
+    persistence.save(musicList, albums);
+  }
 
   public MusicModelManagerImpl(MusicHandlerPersistence persistence)
   {
@@ -26,6 +30,7 @@ public class MusicModelManagerImpl implements MusicModelManager
     {
       album.removeMusic(piece);
     }
+    saveData();
   }
 
   @Override public void removeMusic(List<Music> musicToRemove)
@@ -38,6 +43,7 @@ public class MusicModelManagerImpl implements MusicModelManager
         album.removeMusic(piece);          // fjern også fra alle albums
       }
     }
+    saveData();
   }
 
   @Override
@@ -78,12 +84,14 @@ public class MusicModelManagerImpl implements MusicModelManager
     }
 
     albums.remove(album);
+    saveData();
   }
 
   @Override
   public void addMusic(Music music)
   {
     musicList.addMusic(music);
+    saveData();
   }
 
   @Override public void addAlbum(MusicList album)
@@ -94,5 +102,6 @@ public class MusicModelManagerImpl implements MusicModelManager
     }
 
     albums.add(album);
+    saveData();
   }
 }
