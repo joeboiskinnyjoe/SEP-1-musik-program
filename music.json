@@ -1,0 +1,10 @@
+{
+  "albums" : [ ],
+  "allMusic" : {
+    "listTitle" : "All Music",
+    "music" : [ ],
+    "tag" : null,
+    "description" : "",
+    "coverPath" : null
+  }
+}

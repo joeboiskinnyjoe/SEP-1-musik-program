@@ -1,0 +1,56 @@
+{
+  "albums" : [ ],
+  "allMusic" : {
+    "listTitle" : "All music",
+    "music" : [ {
+      "title" : "jfifjr",
+      "physicalLocation" : null,
+      "songs" : [ {
+        "name" : "fjirj",
+        "length" : {
+          "seconds" : 23,
+          "minutes" : 2,
+          "hours" : 0,
+          "totalTime" : 143
+        },
+        "artist" : {
+          "stageName" : "fjri"
+        },
+        "creationDate" : {
+          "day" : 12,
+          "month" : 12,
+          "year" : 2026
+        },
+        "genre" : {
+          "genreName" : "frnjf",
+          "legalGenre" : true
+        }
+      } ],
+      "tag" : {
+        "tag" : "frjifr"
+      },
+      "musicComposer" : {
+        "stageName" : "frifr"
+      },
+      "creationLocation" : {
+        "country" : "frifr",
+        "city" : ""
+      },
+      "specifics" : "frijfr",
+      "coverImagePath" : null,
+      "coverPath" : null,
+      "authenticType" : "frjifr",
+      "type" : "frjifr",
+      "cd" : true,
+      "totalTime" : 143,
+      "musicReleaseDate" : {
+        "day" : 12,
+        "month" : 12,
+        "year" : 2026
+      }
+    } ],
+    "tag" : null,
+    "description" : "",
+    "coverPath" : null
+  }
+}
