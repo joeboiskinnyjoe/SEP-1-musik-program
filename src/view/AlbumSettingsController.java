@@ -31,21 +31,38 @@ public class AlbumSettingsController extends Controller
 
   @Override public void reset()
   {
-    albumNameField.setText("");
-    albumDescriptionArea.setText("");
-    coverImageView.setImage(null);
-    coverPlaceholderLabel.setVisible(true);
-    chosenCover = null;
     if (album != null)
     {
+      // Rediger eksisterende album
       albumNameField.setText(album.getListTitle());
-      albumDescriptionArea.setText(album.getDescription());
 
-      if (album.getCoverPath() != null)
+      albumDescriptionArea.setText(
+          album.getDescription() == null
+              ? ""
+              : album.getDescription()
+      );
+
+      if (album.getCoverImagePath() != null)
       {
-        showCover(new File(album.getCoverPath()));
+        showCover(new File(album.getCoverImagePath()));
+      }
+      else
+      {
+        coverImageView.setImage(null);
+        coverPlaceholderLabel.setVisible(true);
       }
     }
+    else
+    {
+      // Opret nyt album
+      albumNameField.setText("");
+      albumDescriptionArea.setText("");
+
+      coverImageView.setImage(null);
+      coverPlaceholderLabel.setVisible(true);
+    }
+
+    chosenCover = null;
   }
 
   @FXML private void onChooseCoverClicked()
@@ -70,6 +87,7 @@ public class AlbumSettingsController extends Controller
       return;
     }
     viewHandler.openAddMusicToAlbum(album);
+    viewHandler.refreshMainView();
   }
 
   @FXML private void onRemoveMusicClicked()
@@ -80,6 +98,7 @@ public class AlbumSettingsController extends Controller
       return;
     }
     viewHandler.openRemoveMusicFromAlbum(album, List.copyOf(album.getMusic()));
+    viewHandler.refreshMainView();
   }
 
   @FXML private void onConfirmClicked()
@@ -116,7 +135,7 @@ public class AlbumSettingsController extends Controller
 
     if (chosenCover != null)
     {
-      album.setCoverPath(chosenCover.getAbsolutePath());
+      album.setCoverImagePath(chosenCover.getAbsolutePath());
     }
 
     viewHandler.close(root);
@@ -149,7 +168,7 @@ public class AlbumSettingsController extends Controller
   private void showCover(File file)
   {
     coverImageView.setImage(new Image(file.toURI().toString()));
-    coverPlaceholderLabel.setVisible(false);
+    coverPlaceholderLabel.setVisible(true);
   }
   private void showMessage(String text)
   {
