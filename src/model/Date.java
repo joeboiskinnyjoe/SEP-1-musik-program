@@ -45,6 +45,6 @@ public class Date
 
   @Override public String toString()
   {
-    return "Day " + day + ", " + month + "month, " + year + " year";
+    return "Day " + day + ", " + month + " month, " + year + " year";
   }
 }
