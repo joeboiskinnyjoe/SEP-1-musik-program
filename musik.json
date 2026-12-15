@@ -3,54 +3,54 @@
   "allMusic" : {
     "listTitle" : "All music",
     "music" : [ {
-      "title" : "jfifjr",
+      "title" : "wjf",
       "physicalLocation" : null,
       "songs" : [ {
-        "name" : "fjirj",
+        "name" : "crw",
         "length" : {
-          "seconds" : 23,
-          "minutes" : 2,
+          "seconds" : 1,
+          "minutes" : 1,
           "hours" : 0,
-          "totalTime" : 143
+          "totalTime" : 61
         },
         "artist" : {
-          "stageName" : "fjri"
+          "stageName" : "hvkd"
         },
         "creationDate" : {
-          "day" : 12,
+          "day" : 11,
           "month" : 12,
           "year" : 2026
         },
         "genre" : {
-          "genreName" : "frnjf",
+          "genreName" : "kjf",
           "legalGenre" : true
         }
       } ],
       "tag" : {
-        "tag" : "frjifr"
+        "tag" : "pif"
       },
       "musicComposer" : {
-        "stageName" : "frifr"
+        "stageName" : "wf"
       },
       "creationLocation" : {
-        "country" : "frifr",
+        "country" : "aof",
         "city" : ""
       },
-      "specifics" : "frijfr",
-      "coverImagePath" : null,
+      "specifics" : "jfl",
+      "coverImagePath" : "C:\\Users\\senin\\OneDrive - ViaUC\\Billeder\\Skærmbilleder\\00eb65a9c45cf5923fa0a7e5a3216ad4.jpg",
       "coverPath" : null,
-      "authenticType" : "frjifr",
-      "type" : "frjifr",
+      "authenticType" : "jl f",
+      "type" : "ak j",
       "cd" : true,
-      "totalTime" : 143,
+      "totalTime" : 61,
       "musicReleaseDate" : {
-        "day" : 12,
+        "day" : 11,
         "month" : 12,
         "year" : 2026
       }
     } ],
     "tag" : null,
     "description" : "",
-    "coverPath" : null
+    "coverImagePath" : null
   }
 }

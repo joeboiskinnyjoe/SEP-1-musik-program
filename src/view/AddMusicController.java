@@ -435,8 +435,6 @@ public class AddMusicController extends Controller
 
   @FXML public void initialize()
   {
-    typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
-
     setupTimeFormatter(newSongLengthField);
 
     typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
