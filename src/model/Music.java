@@ -3,7 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class Music
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "musicType") @JsonSubTypes({
+    @JsonSubTypes.Type(value = CD.class, name = "CD"),
+    @JsonSubTypes.Type(value = Vinyl.class, name = "Vinyl"),
+    @JsonSubTypes.Type(value = CassetteTape.class, name = "CassetteTape")}) public class Music
 {
   private String title;
   private PhysicalLocation physicalLocation;
@@ -192,7 +198,8 @@ public class Music
 
     Music other = (Music) obj;
 
-    return title.equals(other.title) && songs.equals(other.songs) && (Objects.equals(physicalLocation, other.physicalLocation));
+    return title.equals(other.title) && songs.equals(other.songs)
+        && (Objects.equals(physicalLocation, other.physicalLocation));
   }
 
   @Override public int hashCode()

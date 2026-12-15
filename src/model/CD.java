@@ -5,11 +5,18 @@ public class CD extends Music
   private String authenticType;
   private String type;
 
+  // Bruges af Jackson ved LOAD
+  public CD()
+  {
+    super("");
+  }
+
+  // Bruges når du opretter en CD i programmet
   public CD(String title, String type, String authenticType)
   {
+    super(title);
     this.authenticType = authenticType;
     this.type = type;
-    super(title);
   }
 
   public String getAuthenticType()
@@ -37,7 +44,8 @@ public class CD extends Music
     return true;
   }
 
-  @Override public String toString()
+  @Override
+  public String toString()
   {
     return super.toString();
   }

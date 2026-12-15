@@ -5,6 +5,11 @@ public class Location
   private String country;
   private String city;
 
+  // Bruges af Jackson til LOAD
+  public Location()
+  {
+  }
+
   public Location(String country, String city)
   {
     this.country = country;
@@ -31,7 +36,8 @@ public class Location
     this.city = city;
   }
 
-  @Override public String toString()
+  @Override
+  public String toString()
   {
     return super.toString();
   }

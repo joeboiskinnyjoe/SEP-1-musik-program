@@ -9,6 +9,11 @@ public class Date
   private int month;
   private int year;
 
+  // Bruges af Jackson til LOAD
+  public Date()
+  {
+  }
+
   public Date(int day, int month, int year)
   {
     this.day = day;
@@ -57,7 +62,8 @@ public class Date
     this.year = year;
   }
 
-  @Override public String toString()
+  @Override
+  public String toString()
   {
     return String.format("%02d/%02d/%04d", day, month, year);
   }

@@ -6,26 +6,36 @@ public class Vinyl extends Music
   private int songsOnSideB;
   private Location manufacturingLocation;
 
+  // Bruges af Jackson til LOAD
+  public Vinyl()
+  {
+    super("");
+  }
+
+  // Bruges når du opretter Vinyl i programmet
   public Vinyl(String title, String color, int songsOnSideB)
   {
-    this.color =  color;
+    super(title);
+
     if (color == null || color.isBlank())
     {
       throw new IllegalArgumentException("Color cannot be null or blank");
     }
-    this.songsOnSideB = songsOnSideB;
+
     if (songsOnSideB < 0)
     {
       throw new IllegalArgumentException("Songs on side B cannot be negative");
     }
 
-    super(title);
+    this.color = color;
+    this.songsOnSideB = songsOnSideB;
   }
 
   public String getColor()
   {
     return color;
   }
+
   public Location getManufacturingLocation()
   {
     return manufacturingLocation;
@@ -43,6 +53,11 @@ public class Vinyl extends Music
 
   public void setSongsOnSideB(int songsOnSideB)
   {
+    if (songsOnSideB < 0)
+    {
+      throw new IllegalArgumentException("Songs on side B cannot be negative");
+    }
+
     this.songsOnSideB = songsOnSideB;
   }
 
@@ -56,7 +71,8 @@ public class Vinyl extends Music
     return songsOnSideB;
   }
 
-  @Override public String toString()
+  @Override
+  public String toString()
   {
     return super.toString();
   }

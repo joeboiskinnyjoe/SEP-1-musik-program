@@ -8,6 +8,11 @@ public class Song
   private Date creationDate;
   private Genre genre;
 
+  // Bruges af Jackson til LOAD
+  public Song()
+  {
+  }
+
   public Song(String name, Time length, Artist artist,
       Date creationDate, Genre genre)
   {

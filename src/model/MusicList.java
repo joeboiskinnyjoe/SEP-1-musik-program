@@ -17,6 +17,12 @@ public class MusicList
     this.music = new ArrayList<>();
     this.info = "";
   }
+  public MusicList()
+  {
+    this.music = new ArrayList<>();
+    this.info = "";
+    this.description = "";
+  }
   public String getListTitle()
   {
     return listTitle;

@@ -3,6 +3,7 @@ package modelManager;
 import model.Music;
 import model.MusicList;
 import persistence.MusicHandlerPersistence;
+import persistence.MusicData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,18 @@ public class MusicModelManagerImpl implements MusicModelManager
   {
     this.persistence = persistence;
     musicList = new MusicList("All music");
+
+    MusicData data = persistence.load();
+
+    if (data.getAllMusic() != null)
+    {
+      musicList = data.getAllMusic();
+    }
+
+    if (data.getAlbums() != null)
+    {
+      albums = new ArrayList<>(data.getAlbums());
+    }
   }
 
   @Override public void removeMusicFromAlbum(MusicList album,
