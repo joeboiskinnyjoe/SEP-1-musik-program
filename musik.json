@@ -1,12 +1,18 @@
 {
-  "albums" : [ ],
+  "albums" : [ {
+    "listTitle" : "bjsdlk",
+    "music" : [ ],
+    "tag" : null,
+    "description" : "",
+    "coverImagePath" : null
+  } ],
   "allMusic" : {
     "listTitle" : "All music",
     "music" : [ {
-      "title" : "wjf",
+      "title" : "wjlfobl",
       "physicalLocation" : null,
       "songs" : [ {
-        "name" : "crw",
+        "name" : "flb",
         "length" : {
           "seconds" : 1,
           "minutes" : 1,
@@ -14,7 +20,7 @@
           "totalTime" : 61
         },
         "artist" : {
-          "stageName" : "hvkd"
+          "stageName" : "iowbj"
         },
         "creationDate" : {
           "day" : 11,
@@ -22,25 +28,25 @@
           "year" : 2026
         },
         "genre" : {
-          "genreName" : "kjf",
+          "genreName" : "lwbf",
           "legalGenre" : true
         }
       } ],
       "tag" : {
-        "tag" : "pif"
+        "tag" : "klw"
       },
       "musicComposer" : {
-        "stageName" : "wf"
+        "stageName" : "wfb"
       },
       "creationLocation" : {
-        "country" : "aof",
+        "country" : "lbj",
         "city" : ""
       },
-      "specifics" : "jfl",
-      "coverImagePath" : "C:\\Users\\senin\\OneDrive - ViaUC\\Billeder\\Skærmbilleder\\00eb65a9c45cf5923fa0a7e5a3216ad4.jpg",
-      "coverPath" : null,
-      "authenticType" : "jl f",
-      "type" : "ak j",
+      "specifics" : "io",
+      "coverImagePath" : null,
+      "coverPath" : "C:\\Users\\senin\\OneDrive - ViaUC\\Billeder\\Skærmbilleder\\00eb65a9c45cf5923fa0a7e5a3216ad4.jpg",
+      "authenticType" : "hvj",
+      "type" : "vhk",
       "cd" : true,
       "totalTime" : 61,
       "musicReleaseDate" : {

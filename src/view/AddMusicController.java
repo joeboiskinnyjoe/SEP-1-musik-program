@@ -295,7 +295,7 @@ public class AddMusicController extends Controller
       // Cover Picture
       if (chosenCover != null)
       {
-        music.setCoverImagePath(chosenCover.getAbsolutePath());
+        music.setCoverPath(chosenCover.getAbsolutePath());
       }
 
       country = locationField.getText().trim();

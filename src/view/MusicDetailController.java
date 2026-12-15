@@ -233,8 +233,7 @@ public class MusicDetailController extends Controller
           String.format("%02d/%02d/%04d",
               date.getDay(),
               date.getMonth(),
-              date.getYear())
-      );
+              date.getYear()));
     }
     else
     {
