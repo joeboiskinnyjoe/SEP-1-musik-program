@@ -30,20 +30,6 @@ public class AlbumDetailController extends Controller
   {
     this.album = album;
     reset();
-    String coverPath = album.getCoverImagePath();
-
-    if (coverPath != null && !coverPath.isBlank())
-    {
-      File file = new File(coverPath);
-
-      if (file.isFile())
-      {
-        coverImageView.setImage(
-            new Image(file.toURI().toString()));
-
-        coverPlaceholderLabel.setVisible(false);
-      }
-    }
   }
 
   @Override public void reset()
@@ -73,8 +59,7 @@ public class AlbumDetailController extends Controller
 
       musicListContainer.getChildren().add(viewHandler.createMusicCard(music));
     }
-    if (album.getDescription() != null &&
-        !album.getDescription().isBlank())
+    if (album.getDescription() != null && !album.getDescription().isBlank())
     {
       descriptionArea.setText(album.getDescription());
     }
@@ -86,9 +71,23 @@ public class AlbumDetailController extends Controller
     totalLengthLabel.setText(formatLength(totalTime));
 
     releaseDateLabel.setText(getAlbumReleaseDate());
-    descriptionArea.setText("");
     coverImageView.setImage(null);
     coverPlaceholderLabel.setVisible(true);
+    String coverPath = album.getCoverImagePath();
+
+    if (coverPath != null && !coverPath.isBlank())
+    {
+      File file = new File(coverPath);
+
+      if (file.isFile())
+      {
+        coverImageView.setImage(
+            new Image(file.toURI().toString()));
+
+        coverPlaceholderLabel.setVisible(false);
+      }
+    }
+
   }
   private String getAlbumReleaseDate()
   {
