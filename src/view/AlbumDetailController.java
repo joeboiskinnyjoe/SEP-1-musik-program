@@ -93,7 +93,7 @@ public class AlbumDetailController extends Controller
   {
     if (album == null || album.getMusic().isEmpty())
     {
-      return "Ukendt";
+      return "Unknown";
     }
 
     java.time.LocalDate earliestDate = null;

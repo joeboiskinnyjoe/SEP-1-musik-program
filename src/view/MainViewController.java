@@ -8,6 +8,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import model.Music;
 import model.MusicList;
+import model.Tag;
 
 public class MainViewController extends Controller
 {
@@ -92,9 +93,30 @@ public class MainViewController extends Controller
     for (Music music : model.searchMusic(text))
     {
       Region card = viewHandler.createMusicCard(music);
-      card.setOnMouseClicked(e ->
-      {
+      card.setOnMouseClicked(e -> {
         viewHandler.openMusicDetail(music);
+        reset();
+      });
+      searchResultsContainer.getChildren().add(card);
+    }
+    showSearchResults(true);
+
+    for (Music tag : model.searchMusic(text))
+    {
+      Region card = viewHandler.createMusicCard(tag);
+      card.setOnMouseClicked(e -> {
+        viewHandler.openMusicDetail(tag);
+        reset();
+      });
+      searchResultsContainer.getChildren().add(card);
+    }
+    showSearchResults(true);
+
+    for (Music album : model.searchMusic(text))
+    {
+      Region card = viewHandler.createMusicCard(album);
+      card.setOnMouseClicked(e -> {
+        viewHandler.openMusicDetail(album);
         reset();
       });
       searchResultsContainer.getChildren().add(card);
