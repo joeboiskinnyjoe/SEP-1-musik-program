@@ -1,5 +1,8 @@
 package model;
 
+import java.time.LocalDate;
+import java.time.DateTimeException;
+
 public class Date
 {
   private int day;
@@ -12,7 +15,18 @@ public class Date
     this.month = month;
     this.year = year;
   }
-
+  private void validateDate(int day, int month, int year)
+  {
+    try
+    {
+      LocalDate.of(year, month, day);
+    }
+    catch (DateTimeException e)
+    {
+      throw new IllegalArgumentException(
+          "Invalid date. Please enter a valid day, month and year.");
+    }
+  }
   public int getDay()
   {
     return day;
