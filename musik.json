@@ -1,52 +1,7 @@
 {
   "allMusic" : {
     "listTitle" : "All music",
-    "music" : [ {
-      "musicType" : "CD",
-      "title" : "gth",
-      "physicalLocation" : null,
-      "songs" : [ {
-        "name" : "gjir",
-        "length" : {
-          "seconds" : 20,
-          "minutes" : 20,
-          "hours" : 0
-        },
-        "artist" : {
-          "stageName" : "grji"
-        },
-        "creationDate" : {
-          "day" : 12,
-          "month" : 21,
-          "year" : 1221
-        },
-        "genre" : {
-          "genreName" : "frjifr"
-        }
-      } ],
-      "tag" : {
-        "tag" : "ddj"
-      },
-      "musicComposer" : {
-        "stageName" : "rgjirg"
-      },
-      "creationLocation" : {
-        "country" : "djd",
-        "city" : ""
-      },
-      "specifics" : "djjdjd",
-      "coverImagePath" : null,
-      "coverPath" : null,
-      "authenticType" : "jri",
-      "type" : "ddj",
-      "cd" : true,
-      "musicReleaseDate" : {
-        "day" : 12,
-        "month" : 12,
-        "year" : 1234
-      },
-      "totalTime" : 1220
-    } ],
+    "music" : [ ],
     "tag" : null,
     "description" : "",
     "coverImagePath" : null
