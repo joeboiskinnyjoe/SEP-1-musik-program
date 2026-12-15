@@ -264,7 +264,6 @@ public class AddMusicController extends Controller
         System.out.println(
             "Release date after saving: " + music.getMusicReleaseDate());
       }
-
       for (Song song : songTable.getItems())
       {
         music.addSong(song);
@@ -297,19 +296,6 @@ public class AddMusicController extends Controller
       {
         music.setCoverPath(chosenCover.getAbsolutePath());
       }
-
-      country = locationField.getText().trim();
-
-      if (!country.isEmpty())
-      {
-        model.Location location = new model.Location(country, "");
-
-        music.setCreationLocation(location);
-      }
-
-      specifics = specificsArea.getText().trim();
-
-      music.setSpecifics(specifics);
 
       model.addMusic(music);
 
@@ -433,9 +419,48 @@ public class AddMusicController extends Controller
     }));
   }
 
+  private void setupDateFormatter(TextField field)
+  {
+    field.setTextFormatter(new TextFormatter<>(change ->
+    {
+      String text = change.getControlNewText();
+
+      // Fjern skråstreger
+      String digits = text.replace("/", "");
+
+      // Tillad kun tal og maksimalt 8 cifre
+      if (!digits.matches("\\d{0,8}"))
+      {
+        return null;
+      }
+
+      StringBuilder formatted = new StringBuilder();
+
+      for (int i = 0; i < digits.length(); i++)
+      {
+        if (i == 2 || i == 4)
+        {
+          formatted.append("/");
+        }
+
+        formatted.append(digits.charAt(i));
+      }
+
+      change.setRange(0, change.getControlText().length());
+      change.setText(formatted.toString());
+
+      change.setCaretPosition(formatted.length());
+      change.setAnchor(formatted.length());
+
+      return change;
+    }));
+  }
+
   @FXML public void initialize()
   {
     setupTimeFormatter(newSongLengthField);
+    setupDateFormatter(releaseDateField);
+    setupDateFormatter(newSongReleaseDateField);
 
     typeComboBox.getItems().addAll("CD", "Vinyl", "CassetteTape");
 
